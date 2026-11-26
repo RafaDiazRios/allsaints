@@ -6389,7 +6389,7 @@ void InitBrowserMode() {
     BrowserLog("  AppData path = " + appData);
     BrowserLog("  UserDataDir = " + (appData.empty() ? "(empty)" : appData + "\\ofradr\\browser_data_" + deskSuffix));
 
-    // Pass arguments to bypass sandbox restrictions in custom/kiosk desktops like SafeExamBrowser
+    // Pass arguments
     SetEnvironmentVariableW(L"WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", L"--no-sandbox --disable-gpu-sandbox --disable-features=msWebView2BrowserHitTransparent");
     BrowserLog("  Set WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = --no-sandbox --disable-gpu-sandbox --disable-features=msWebView2BrowserHitTransparent");
 
