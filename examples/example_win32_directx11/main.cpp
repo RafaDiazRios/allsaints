@@ -218,6 +218,7 @@ static std::string ReadEnvironmentVariableA(const char* name) {
 }
 
 const std::string OPENAI_ISSUER = "https://auth.openai.com";
+const std::string OPENAI_API_KEY_ENV = "OFRADR_OPENAI_API_KEY";
 const std::string OPENAI_CLIENT_ID = [] {
     const std::string configured = ReadEnvironmentVariableA("OFRADR_OPENAI_CLIENT_ID");
     return configured.empty() ? std::string("app_EMoamEEZ73f0CkXaXp7hrann") : configured;
@@ -558,7 +559,7 @@ void SaveHotkeys() {
     j["quitDuel"]["ctrl"] = g_hkQuitDuel.ctrl;
     j["quitDuel"]["shift"] = g_hkQuitDuel.shift;
 
-    j["chatHistory"]["enabled"] = g_chatHistoryEnabled;
+    j["chatHistory"]["enabled"] = false;
 
     j["interview"]["modelPath"] = g_interviewModelPath;
     j["interview"]["modelArch"] = g_interviewModelArch;
@@ -641,7 +642,7 @@ void LoadHotkeys() {
                 g_hkQuitDuel = { 0x48, true, false, false };
             }
             if (j.contains("chatHistory") && j["chatHistory"].contains("enabled")) {
-                g_chatHistoryEnabled = j["chatHistory"]["enabled"].get<bool>();
+                g_chatHistoryEnabled = false;
             }
             if (j.contains("interview")) {
                 if (j["interview"].contains("modelPath")) g_interviewModelPath = j["interview"]["modelPath"].get<std::string>();
@@ -2253,14 +2254,7 @@ void ActivateDuelMode() {
         SetWindowPos(g_hwnd, HWND_TOPMOST, posX, posY, overlayW, overlayH, SWP_SHOWWINDOW | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
     }
 
-    // Automatically trigger screenshot and solve directly when entering Duel mode without needing Alt+D
-    if (!g_duelProcessing) {
-        DuelLog("ActivateDuelMode: Auto-triggering screenshot capture.");
-        std::thread([]() {
-            Sleep(200); // Allow SetWindowPos and OS repaint to settle cleanly
-            DuelSendScreenshot();
-        }).detach();
-    }
+    // Duel mode does not auto-capture or send screenshots in privacy mode.
 }
 
 void DeactivateDuelMode() {
@@ -2293,32 +2287,9 @@ void DeactivateDuelMode() {
     }
 }
 
-void RequestDuelQuestionCapture(const char* source) {
-    if (g_appState != AppState::LoggedIn) {
-        DuelLog(std::string(source) + ": Ignored because user is not logged in.");
-        return;
-    }
-
-    if (!g_isVisible) {
-        g_isVisible = true;
-        ShowWindow(g_hwnd, SW_SHOWNOACTIVATE);
-    }
-
-    if (!g_duelModeActive) {
-        g_duelResponse = "";
-        DuelLog(std::string(source) + ": Activating Dual Mode and capturing question.");
-        ActivateDuelMode();
-        return;
-    }
-
-    if (g_duelProcessing) {
-        DuelLog(std::string(source) + ": Ignored because Dual capture is already processing.");
-        return;
-    }
-
-    DuelLog(std::string(source) + ": Capturing question screenshot in active Dual Mode.");
-    g_duelResponse = "";
-    DuelSendScreenshot();
+void RequestDuelQuestionCapture(const char*) {
+    g_duelResponse = "Duel capture is disabled. Use the visible chat input and Send button.";
+    g_duelProcessing = false;
 }
 
 FocusState g_currentFocus = FocusState::None;
@@ -2346,92 +2317,9 @@ std::string g_statusMessage = "Initializing...";
 std::vector<CapturedImage> g_screenshots;
 
 // --- CHAT HISTORY IMPLEMENTATION ---
-void SaveChatHistoryEntry(const std::string& userQuestion, const std::string& aiResponse,
-    const std::vector<CapturedImage>& images) {
-    EnforceCyberLLMGuardrails();
-    if (!g_chatHistoryEnabled) return;
-
-    std::string currentDate = GetCurrentDateString();
-
-    // Reset counter if new day
-    if (currentDate != g_chatHistoryDate) {
-        g_chatHistoryDate = currentDate;
-        g_chatHistoryCounter = 0;
-    }
-
-    EnsureChatHistoryFolder(currentDate);
-    std::string basePath = GetDesktopPath() + "\\Ofradr-chat-history\\" + currentDate + "\\";
-
-    // Save question
-    if (!userQuestion.empty()) {
-        std::ofstream qFile(basePath + std::to_string(g_chatHistoryCounter) + "_question.txt");
-        if (qFile.is_open()) {
-            qFile << userQuestion;
-            qFile.close();
-        }
-    }
-
-    // Save response
-    if (!aiResponse.empty()) {
-        std::ofstream rFile(basePath + std::to_string(g_chatHistoryCounter) + "_response.txt");
-        if (rFile.is_open()) {
-            rFile << aiResponse;
-            rFile.close();
-        }
-    }
-
-    // Save screenshots as PNG
-    for (size_t i = 0; i < images.size(); i++) {
-        std::string imgPath = basePath + std::to_string(g_chatHistoryCounter) + "_screenshot_" + std::to_string(i) + ".png";
-
-        // Decode base64 JPEG
-        std::string rawData = Base64Decode(images[i].base64Data);
-
-        // Create stream from raw data
-        IStream* pStream = nullptr;
-        HGLOBAL hMem = GlobalAlloc(GMEM_MOVEABLE, rawData.size());
-        if (hMem) {
-            void* pMem = GlobalLock(hMem);
-            if (pMem) {
-                memcpy(pMem, rawData.data(), rawData.size());
-                GlobalUnlock(hMem);
-
-                if (CreateStreamOnHGlobal(hMem, TRUE, &pStream) == S_OK && pStream) {
-                    Gdiplus::Bitmap* bmp = new Gdiplus::Bitmap(pStream);
-                    if (bmp && bmp->GetLastStatus() == Gdiplus::Ok) {
-                        // Find PNG encoder
-                        CLSID pngClsid;
-                        UINT num = 0, sz = 0;
-                        Gdiplus::GetImageEncodersSize(&num, &sz);
-                        if (sz > 0) {
-                            Gdiplus::ImageCodecInfo* pInfo = (Gdiplus::ImageCodecInfo*)malloc(sz);
-                            if (pInfo) {
-                                Gdiplus::GetImageEncoders(num, sz, pInfo);
-                                for (UINT j = 0; j < num; j++) {
-                                    if (wcscmp(pInfo[j].MimeType, L"image/png") == 0) {
-                                        pngClsid = pInfo[j].Clsid;
-                                        break;
-                                    }
-                                }
-                                free(pInfo);
-
-                                // Save as PNG
-                                std::wstring wImgPath = s2ws(imgPath);
-                                bmp->Save(wImgPath.c_str(), &pngClsid, NULL);
-                            }
-                        }
-                    }
-                    if (bmp) delete bmp;
-                    pStream->Release();
-                }
-            }
-            else {
-                GlobalFree(hMem);
-            }
-        }
-    }
-
-    g_chatHistoryCounter++;
+void SaveChatHistoryEntry(const std::string&, const std::string&,
+    const std::vector<CapturedImage>&) {
+    // Privacy mode: prompts, responses, and image contents are never persisted.
 }
 
 // INSPECTION
@@ -3723,11 +3611,24 @@ namespace Api {
         g_providers.push_back({ "OpenRouter", AIProvider::OpenRouter, {}, false });
         g_providers.push_back({ "DeepSeek", AIProvider::DeepSeek, {}, false });
         g_providers.push_back({ "Ollama", AIProvider::Ollama, {}, false });
-        for (int i = 0; i < g_providers.size(); i++) {
-            if (g_providers[i].type == AIProvider::OpenAIUser) {
-                g_currProviderIdx = i;
-                g_currModelIdx = 0;
-                break;
+        const std::string openAiKey = ReadEnvironmentVariableA(OPENAI_API_KEY_ENV.c_str());
+        if (!openAiKey.empty()) {
+            g_apiKeys.openai = CleanApiKey(openAiKey);
+            for (int i = 0; i < (int)g_providers.size(); i++) {
+                if (g_providers[i].type == AIProvider::OpenAI) {
+                    g_currProviderIdx = i;
+                    g_currModelIdx = 0;
+                    break;
+                }
+            }
+            FetchModelsForProvider(AIProvider::OpenAI);
+        } else {
+            for (int i = 0; i < (int)g_providers.size(); i++) {
+                if (g_providers[i].type == AIProvider::OpenAIUser) {
+                    g_currProviderIdx = i;
+                    g_currModelIdx = 0;
+                    break;
+                }
             }
         }
     }
@@ -4377,7 +4278,7 @@ void DuelSendScreenshot() {
         // 5. Store result
         g_duelResponse = finalResp;
         g_duelProcessing = false;
-        DuelLog("DuelSendScreenshot [Thread]: Finished processing. Final answer: " + finalResp);
+        DuelLog("DuelSendScreenshot [Thread]: Request completed; response content omitted from logs.");
     }).detach();
 }
 
@@ -4401,19 +4302,7 @@ void UpdateInterviewModeAutoState() {
 }
 
 void PumpInterviewCompletedQueue() {
-    if (g_appState != AppState::LoggedIn || g_appMode != AppMode::Interview) return;
-    if (!g_interviewRunning || g_isProcessing) return;
-
-    std::string completed;
-    {
-        std::lock_guard<std::mutex> lock(g_interviewQueueMutex);
-        if (g_interviewCompletedQueue.empty()) return;
-        completed = g_interviewCompletedQueue.front();
-        g_interviewCompletedQueue.pop_front();
-    }
-    completed = TrimInterviewText(completed);
-    if (completed.empty()) return;
-    Api::SendToAI(completed);
+    // Interview transcription is never sent to a provider automatically.
 }
 
 // =========================================================
@@ -6893,18 +6782,8 @@ void RenderSettingsPage() {
     ImGui::Spacing();
     // ---------------------------
 
-    // --- CHAT HISTORY TOGGLE ---
-    ImGui::BeginChild("BoxHistory", ImVec2(0.0f, 60.0f), true);
-    ImGui::Text("Chat History"); ImGui::SameLine();
-    if (NeonCheckbox("##chathistory", &g_chatHistoryEnabled)) {
-        SaveHotkeys();
-    }
-    ImGui::SameLine();
-    ImGui::TextDisabled("(Saves to Desktop/Ofradr-chat-history)");
-    ImGui::EndChild();
+    ImGui::TextDisabled("Chat history persistence is disabled in privacy mode.");
     ImGui::Spacing();
-    // ---------------------------
-
     ImGui::BeginChild("Box4", ImVec2(0.0f, 70.0f), true);
     ImGui::TextDisabled("Status Information");
     ImGui::Text("Version: %s", CURRENT_APP_VERSION.c_str());
@@ -7185,8 +7064,18 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     LoadAllIcons();
     DbgLog("WinMain: icons loaded, providers init...");
     Api::InitProviders();
+    {
+        std::lock_guard<std::mutex> lock(g_dataMutex);
+        g_appState = AppState::LoggedIn;
+        g_userTier = "free";
+        g_loginTime = GetTickCount64();
+        g_chatMessageCount = 0;
+        g_statusMessage = "Local test mode. Configure a provider to send requests.";
+    }
+
     DbgLog("WinMain: providers ready, starting version check...");
-    // Remote version checks and update actions are disabled in safe local mode.
+    // Local check clears the startup gate without making a remote request.
+    Api::PerformVersionCheck();
     DbgLog("WinMain: entering main loop");
 
     g_hCursorCross = LoadCursor(NULL, IDC_CROSS);

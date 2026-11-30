@@ -53,7 +53,14 @@ msbuild examples\imgui_examples.sln /m /p:Configuration=Release /p:Platform=x64
 
 ## Runtime configuration
 
-This local build does not use Supabase or Telegram. Provider and ChatGPT network features are still present and may contact their configured services. The OpenAI client ID can be overridden with `OFRADR_OPENAI_CLIENT_ID`. Keep provider credentials outside the repository. Local OAuth session data is written to `oauth.json`, which is ignored by Git.
+This local build does not use Supabase or Telegram. Provider and ChatGPT network features are still present and may contact their configured services. To use the OpenAI API provider, set `OFRADR_OPENAI_API_KEY` in the environment before launching; when present, the app selects OpenAI and fetches its available models. The key is read from the environment and is not written to source or settings files.
+
+```powershell
+$env:OFRADR_OPENAI_API_KEY = "your-openai-api-key"
+& ".\examples\example_win32_directx11\Release\hope.exe"
+```
+
+Keep provider credentials outside the repository. Local OAuth session data is written to `oauth.json`, which is ignored by Git.
 
 ## Licensing
 
