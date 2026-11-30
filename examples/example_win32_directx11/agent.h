@@ -18,18 +18,6 @@ struct Status {
 void Init(HWND hwnd);
 void Shutdown();
 
-void StartPolling();
-void StopPolling();
-bool IsPolling();
-
-void SetTelegramToken(const std::string& token);
-void SetTelegramChatId(const std::string& chatId);
-void SetTelegramEnabled(bool enabled);
-
-const std::string& GetTelegramToken();
-const std::string& GetTelegramChatId();
-bool IsTelegramEnabled();
-
 bool IsExecuting();
 
 void StartGoal(const std::string& goal);

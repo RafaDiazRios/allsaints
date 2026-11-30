@@ -519,217 +519,6 @@ bool LaunchAppAndAttachWindow(const std::string& appExe, HWND& outWindow, std::s
 std::mutex g_agentMutex;
 std::atomic<bool> g_agentExecuting(false);
 
-std::string g_telegramToken = "";
-std::string g_telegramChatId = "";
-bool g_telegramEnabled = false;
-int g_telegramLastUpdateId = 0;
-bool g_telegramPolling = false;
-bool g_telegramScreenshotWarned = false;
-
-enum class TelegramState { Idle, WaitingForAppSelection };
-TelegramState g_telegramState = TelegramState::Idle;
-std::string g_telegramInputBuffer = "";
-bool g_telegramInputReady = false;
-std::mutex g_telegramMutex;
-
-void TelegramProcessCommandImpl(const std::string& chatId, const std::string& text);
-
-class TelegramBridge {
-public:
-    static bool SendMessage(const std::string& text) {
-        if (g_telegramToken.empty() || g_telegramChatId.empty()) return false;
-        std::string url = "/bot" + g_telegramToken + "/sendMessage";
-        json body;
-        body["chat_id"] = g_telegramChatId;
-        body["text"] = text;
-        std::string payload = body.dump();
-        return HttpPost("api.telegram.org", url, payload);
-    }
-
-    static bool SendPhotoJpegBytes(const std::vector<uint8_t>& jpegBytes, const std::string& caption) {
-        if (g_telegramToken.empty() || g_telegramChatId.empty()) return false;
-        if (jpegBytes.empty()) return false;
-
-        std::string path = "/bot" + g_telegramToken + "/sendPhoto";
-        std::string boundary = "----AgentBoundary" + std::to_string(GetTickCount64());
-
-        auto AppendStr = [](std::vector<uint8_t>& out, const std::string& s) {
-            out.insert(out.end(), (const uint8_t*)s.data(), (const uint8_t*)s.data() + s.size());
-        };
-        auto AppendBytes = [](std::vector<uint8_t>& out, const std::vector<uint8_t>& b) {
-            out.insert(out.end(), b.begin(), b.end());
-        };
-
-        std::vector<uint8_t> body;
-        AppendStr(body, "--" + boundary + "\r\n");
-        AppendStr(body, "Content-Disposition: form-data; name=\"chat_id\"\r\n\r\n");
-        AppendStr(body, g_telegramChatId + "\r\n");
-
-        if (!caption.empty()) {
-            AppendStr(body, "--" + boundary + "\r\n");
-            AppendStr(body, "Content-Disposition: form-data; name=\"caption\"\r\n\r\n");
-            AppendStr(body, caption + "\r\n");
-        }
-
-        AppendStr(body, "--" + boundary + "\r\n");
-        AppendStr(body, "Content-Disposition: form-data; name=\"photo\"; filename=\"step.jpg\"\r\n");
-        AppendStr(body, "Content-Type: image/jpeg\r\n\r\n");
-        AppendBytes(body, jpegBytes);
-        AppendStr(body, "\r\n");
-        AppendStr(body, "--" + boundary + "--\r\n");
-
-        std::wstring ct = L"Content-Type: multipart/form-data; boundary=" + s2ws(boundary);
-        return HttpPostRaw("api.telegram.org", path, ct, body);
-    }
-
-    static std::vector<std::pair<std::string, std::string>> PollUpdates() {
-        std::vector<std::pair<std::string, std::string>> messages;
-        if (g_telegramToken.empty()) return messages;
-        std::string url = "/bot" + g_telegramToken + "/getUpdates?timeout=5&offset=" + std::to_string(g_telegramLastUpdateId + 1);
-        std::string response = HttpGet("api.telegram.org", url);
-        if (response.empty()) return messages;
-        try {
-            auto j = json::parse(response);
-            if (j.contains("ok") && j["ok"].get<bool>() && j.contains("result")) {
-                for (auto& update : j["result"]) {
-                    int updateId = update.value("update_id", 0);
-                    if (updateId > g_telegramLastUpdateId) g_telegramLastUpdateId = updateId;
-                    if (update.contains("message") && update["message"].contains("text")) {
-                        std::string chatId = std::to_string(update["message"]["chat"].value("id", (int64_t)0));
-                        auto& msg = update["message"];
-                        if (msg.contains("from") && msg["from"].value("is_bot", false)) {
-                            continue;
-                        }
-                        std::string text = msg["text"].get<std::string>();
-                        if (g_telegramChatId.empty() || chatId == g_telegramChatId) {
-                            messages.push_back({ chatId, text });
-                        }
-                    }
-                }
-            }
-        } catch (...) {}
-        return messages;
-    }
-
-    static void ProcessCommand(const std::string& chatId, const std::string& text) {
-        TelegramProcessCommandImpl(chatId, text);
-    }
-
-        static void StartPolling() {
-            if (g_telegramPolling) return;
-            g_telegramPolling = true;
-            std::thread([]() {
-                // Clear any backlog so old commands do not replay
-                PollUpdates();
-                SendMessage("[OK] Agent is online and ready!");
-                while (g_telegramPolling && g_telegramEnabled) {
-                    auto messages = PollUpdates();
-                    for (auto& msg : messages) {
-                        ProcessCommand(msg.first, msg.second);
-                }
-                Sleep(1500);
-            }
-            g_telegramPolling = false;
-        }).detach();
-    }
-
-    static void StopPolling() { g_telegramPolling = false; }
-
-private:
-    static std::string HttpGet(const std::string& host, const std::string& path) {
-        std::string result;
-        HINTERNET hSession = WinHttpOpen(L"TelegramBridge/1.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, NULL, NULL, 0);
-        if (!hSession) return result;
-        std::wstring wHost(host.begin(), host.end());
-        HINTERNET hConnect = WinHttpConnect(hSession, wHost.c_str(), INTERNET_DEFAULT_HTTPS_PORT, 0);
-        if (!hConnect) { WinHttpCloseHandle(hSession); return result; }
-        std::wstring wPath(path.begin(), path.end());
-        HINTERNET hRequest = WinHttpOpenRequest(hConnect, L"GET", wPath.c_str(), NULL, NULL, NULL, WINHTTP_FLAG_SECURE);
-        if (!hRequest) { WinHttpCloseHandle(hConnect); WinHttpCloseHandle(hSession); return result; }
-        if (WinHttpSendRequest(hRequest, NULL, 0, NULL, 0, 0, 0) && WinHttpReceiveResponse(hRequest, NULL)) {
-            DWORD dwSize = 0;
-            do {
-                dwSize = 0;
-                WinHttpQueryDataAvailable(hRequest, &dwSize);
-                if (dwSize > 0) {
-                    std::vector<char> buf(dwSize + 1, 0);
-                    DWORD dwRead = 0;
-                    WinHttpReadData(hRequest, buf.data(), dwSize, &dwRead);
-                    result.append(buf.data(), dwRead);
-                }
-            } while (dwSize > 0);
-        }
-        WinHttpCloseHandle(hRequest); WinHttpCloseHandle(hConnect); WinHttpCloseHandle(hSession);
-        return result;
-    }
-
-    static bool HttpPost(const std::string& host, const std::string& path, const std::string& jsonBody) {
-        HINTERNET hSession = WinHttpOpen(L"TelegramBridge/1.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, NULL, NULL, 0);
-        if (!hSession) return false;
-        std::wstring wHost(host.begin(), host.end());
-        HINTERNET hConnect = WinHttpConnect(hSession, wHost.c_str(), INTERNET_DEFAULT_HTTPS_PORT, 0);
-        if (!hConnect) { WinHttpCloseHandle(hSession); return false; }
-        std::wstring wPath(path.begin(), path.end());
-        HINTERNET hRequest = WinHttpOpenRequest(hConnect, L"POST", wPath.c_str(), NULL, NULL, NULL, WINHTTP_FLAG_SECURE);
-        if (!hRequest) { WinHttpCloseHandle(hConnect); WinHttpCloseHandle(hSession); return false; }
-        LPCWSTR contentType = L"Content-Type: application/json";
-        bool ok = WinHttpSendRequest(hRequest, contentType, -1, (LPVOID)jsonBody.c_str(), (DWORD)jsonBody.size(), (DWORD)jsonBody.size(), 0)
-            && WinHttpReceiveResponse(hRequest, NULL);
-        WinHttpCloseHandle(hRequest); WinHttpCloseHandle(hConnect); WinHttpCloseHandle(hSession);
-        return ok;
-    }
-
-    static bool HttpPostRaw(const std::string& host, const std::string& path, const std::wstring& contentType, const std::vector<uint8_t>& body) {
-        HINTERNET hSession = WinHttpOpen(L"TelegramBridge/1.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, NULL, NULL, 0);
-        if (!hSession) return false;
-        std::wstring wHost(host.begin(), host.end());
-        HINTERNET hConnect = WinHttpConnect(hSession, wHost.c_str(), INTERNET_DEFAULT_HTTPS_PORT, 0);
-        if (!hConnect) { WinHttpCloseHandle(hSession); return false; }
-        std::wstring wPath(path.begin(), path.end());
-        HINTERNET hRequest = WinHttpOpenRequest(hConnect, L"POST", wPath.c_str(), NULL, NULL, NULL, WINHTTP_FLAG_SECURE);
-        if (!hRequest) { WinHttpCloseHandle(hConnect); WinHttpCloseHandle(hSession); return false; }
-
-        bool ok = WinHttpSendRequest(
-            hRequest,
-            contentType.c_str(),
-            (DWORD)-1L,
-            (LPVOID)(body.empty() ? NULL : body.data()),
-            (DWORD)body.size(),
-            (DWORD)body.size(),
-            0
-        ) && WinHttpReceiveResponse(hRequest, NULL);
-
-        WinHttpCloseHandle(hRequest); WinHttpCloseHandle(hConnect); WinHttpCloseHandle(hSession);
-        return ok;
-    }
-};
-
-static bool SendStepScreenshot(const std::string& caption) {
-    if (!g_telegramEnabled || !g_telegramPolling) return false;
-
-    CaptureScreenshot();
-    if (g_screenshots.empty()) {
-        if (!g_telegramScreenshotWarned) {
-            TelegramBridge::SendMessage("[SCREENSHOT] Unavailable (screen hidden/black). Proceeding with UI inspection.");
-            g_telegramScreenshotWarned = true;
-        }
-        return false;
-    }
-
-    const auto& img = g_screenshots.back();
-    std::string raw = Base64Decode(img.base64Data);
-    if (raw.empty()) {
-        if (!g_telegramScreenshotWarned) {
-            TelegramBridge::SendMessage("[SCREENSHOT] Capture failed. Proceeding with UI inspection.");
-            g_telegramScreenshotWarned = true;
-        }
-        return false;
-    }
-
-    std::vector<uint8_t> jpg(raw.begin(), raw.end());
-    return TelegramBridge::SendPhotoJpegBytes(jpg, caption);
-}
-
 struct AgentElement {
     std::string name;
     std::string controlType;
@@ -1432,7 +1221,6 @@ public:
         executionLog.clear();
         historySummary.clear();
         lastActionResult.clear();
-        g_telegramScreenshotWarned = false;
         hasPrevSnapshot = false;
         forceFullTreeNext = false;
         includeAdjacencyNext = false;
@@ -1464,14 +1252,6 @@ private:
             {
                 std::lock_guard<std::mutex> lock(g_agentMutex);
                 statusMessage = "Step " + std::to_string(step) + ": Analysing...";
-            }
-
-            if (g_telegramEnabled && g_telegramPolling && step == 1) {
-                SendStepScreenshot("[STEP 0] Initial state");
-            }
-
-            if (g_telegramEnabled && g_telegramPolling) {
-                TelegramBridge::SendMessage("[Step " + std::to_string(step) + "] Analysing UI...");
             }
 
             if (!IsInputDesktopActive()) {
@@ -1690,23 +1470,13 @@ private:
 
             actions = execActions;
 
-            if (g_telegramEnabled && g_telegramPolling && !plannerReasoning.empty()) {
-                TelegramBridge::SendMessage("[PLANNER] " + plannerReasoning);
-            }
-
             if (goalDone) {
                 std::lock_guard<std::mutex> lock(g_agentMutex);
                 statusMessage = "Goal Achieved!";
                 logEntry.success = true;
                 logEntry.error = "Goal completed. Reasoning: " + plannerReasoning;
                 executionLog.push_back(logEntry);
-                if (g_telegramEnabled && g_telegramPolling) {
-                    SendStepScreenshot("[DONE] Final state");
-                }
                 isRunning = false;
-                if (g_telegramEnabled && g_telegramPolling) {
-                    TelegramBridge::SendMessage("[DONE] Goal Achieved! " + plannerReasoning);
-                }
                 break;
             }
 
@@ -1744,17 +1514,10 @@ private:
                 if (ActionNeedsUiChange(action)) {
                     needsVisualVerify = true;
                 }
-                if (g_telegramEnabled && g_telegramPolling) {
-                    std::string actionMsg = "[EXEC] " + action.action;
-                    if (!action.value.empty()) actionMsg += " '" + action.value + "'";
-                    TelegramBridge::SendMessage(actionMsg);
-                }
+
                 if (!ExecuteAction(action)) {
                     success = false;
                     executionError = "Action failed: " + action.action + (action.locator.is_object() && !action.locator.empty() ? " on " + action.locator.dump() : "");
-                    if (g_telegramEnabled && g_telegramPolling) {
-                        TelegramBridge::SendMessage("[FAILED] " + action.action);
-                    }
                     break;
                 }
                 Sleep(1500);
@@ -1767,10 +1530,6 @@ private:
                     success = false;
                     executionError = "Verifier: no observable UI change after action.";
                 }
-            }
-
-            if (g_telegramEnabled && g_telegramPolling) {
-                SendStepScreenshot("[STEP " + std::to_string(step) + "] Result");
             }
 
             logEntry.success = success;
@@ -3118,164 +2877,6 @@ static void CleanupFinishedSubAgents() {
 
 AgentCore g_agent;
 
-void TelegramProcessCommandImpl(const std::string& chatId, const std::string& rawText) {
-    std::string text = rawText;
-    size_t first = text.find_first_not_of(" \t\n\r");
-    if (first == std::string::npos) {
-        text.clear();
-    }
-    else {
-        text.erase(0, first);
-        size_t last = text.find_last_not_of(" \t\n\r");
-        if (last != std::string::npos) text.erase(last + 1);
-    }
-
-    if (text == "/help" || text == "/start") {
-        TelegramBridge::SendMessage(
-            "[COMMANDS]\n"
-            "/run <goal> - Run the agent with a goal\n"
-            "/apps - List running applications\n"
-            "/screenshot - Take a screenshot\n"
-            "/hide - Hide the app window\n"
-            "/unhide - Show the app window\n"
-            "/status - Show agent status\n"
-            "/stop - Stop the agent\n"
-            "/help - Show this message"
-        );
-        return;
-    }
-
-    if (text == "/hide") {
-        if (g_agentWindow) {
-            PostMessage(g_agentWindow, WM_APP + 3, 0, 0);
-            TelegramBridge::SendMessage("[OK] App hidden.");
-        }
-        else {
-            TelegramBridge::SendMessage("[ERROR] App window handle not available.");
-        }
-        return;
-    }
-
-    if (text == "/unhide") {
-        if (g_agentWindow) {
-            PostMessage(g_agentWindow, WM_APP + 3, 1, 0);
-            TelegramBridge::SendMessage("[OK] App shown.");
-        }
-        else {
-            TelegramBridge::SendMessage("[ERROR] App window handle not available.");
-        }
-        return;
-    }
-
-    if (text == "/status") {
-        int runningWorkers = CountRunningSubAgents();
-        std::string status = "[STATUS]\n";
-        status += "Running: " + std::string((g_agent.isRunning || runningWorkers > 0) ? "Yes" : "No") + "\n";
-        status += "Paused: " + std::string(g_agent.isPaused ? "Yes" : "No") + "\n";
-        status += "Sub-agents: " + std::to_string(runningWorkers) + " running\n";
-        if (!g_agent.currentGoal.empty()) status += "Goal: " + g_agent.currentGoal + "\n";
-        status += "Status: " + g_agent.statusMessage + "\n";
-        if (g_targetWindow && IsWindow(g_targetWindow)) {
-            char title[256] = {};
-            GetWindowTextA(g_targetWindow, title, sizeof(title));
-            status += "Attached: " + std::string(title) + "\n";
-        }
-        else {
-            status += "Attached: None\n";
-        }
-        TelegramBridge::SendMessage(status);
-        return;
-    }
-
-    if (text == "/stop") {
-        if (g_agent.isRunning || CountRunningSubAgents() > 0) {
-            g_agent.Stop();
-            StopAllSubAgents();
-            TelegramBridge::SendMessage("[STOPPED] Agent and sub-agents stopped.");
-        }
-        else {
-            TelegramBridge::SendMessage("Agent is not running.");
-        }
-        return;
-    }
-
-    if (text == "/apps") {
-        TelegramBridge::SendMessage("[APPS] Fetching process list...");
-        RefreshProcessList();
-        auto list = GetProcessListSnapshot();
-
-        if (list.empty()) {
-            TelegramBridge::SendMessage("[APPS] No running applications found (or all filtered out).");
-            return;
-        }
-
-        std::string msg = "[APPS] Running Applications:\n";
-        for (size_t i = 0; i < list.size(); i++) {
-            std::string line = std::to_string(i + 1) + ". " + list[i].processName + " - " + list[i].title;
-            if (list[i].hwnd == g_targetWindow) line += " [ATTACHED]";
-            line += "\n";
-
-            if (msg.length() + line.length() > 4000) {
-                TelegramBridge::SendMessage(msg);
-                msg = "[APPS] (Cont...)\n";
-            }
-            msg += line;
-        }
-        msg += "\nReply with a number to attach to that app.";
-        g_telegramState = TelegramState::WaitingForAppSelection;
-        TelegramBridge::SendMessage(msg);
-        return;
-    }
-
-    if (text == "/screenshot") {
-        CaptureScreenshot();
-        TelegramBridge::SendMessage("[SCREENSHOT] Screenshot captured and saved locally.");
-        return;
-    }
-
-    if (text.substr(0, 4) == "/run" && text.size() > 5) {
-        std::string goal = text.substr(5);
-        if (g_agent.isRunning || CountRunningSubAgents() > 0) {
-            TelegramBridge::SendMessage("Agent is already running! Use /stop first.");
-            return;
-        }
-        StartGoal(goal);
-        TelegramBridge::SendMessage("[STARTED] Goal: " + goal);
-        return;
-    }
-
-    if (g_telegramState == TelegramState::WaitingForAppSelection) {
-        try {
-            int idx = std::stoi(text);
-            ProcessInfo proc;
-            if (GetProcessByIndex(idx, proc)) {
-                g_targetWindow = proc.hwnd;
-                g_targetProcessName = proc.processName;
-                if (IsIconic(g_targetWindow)) ShowWindow(g_targetWindow, SW_RESTORE);
-                SetForegroundWindow(g_targetWindow);
-                TelegramBridge::SendMessage("[ATTACHED] " + proc.processName + " - " + proc.title);
-                g_telegramState = TelegramState::Idle;
-                return;
-            }
-        }
-        catch (...) {}
-        g_telegramState = TelegramState::Idle;
-    }
-
-    if (!text.empty() && text[0] != '/') {
-        if (g_agent.isRunning || CountRunningSubAgents() > 0) {
-            TelegramBridge::SendMessage("Agent is busy. Use /stop first.");
-        }
-        else {
-            StartGoal(text);
-            TelegramBridge::SendMessage("[STARTED] Goal: " + text);
-        }
-        return;
-    }
-
-    TelegramBridge::SendMessage("Unknown command. Use /help for available commands.");
-}
-
 void RenderProcessSelector(const ImVec4& accentColor) {
     if (!g_showProcessSelector) return;
 
@@ -3318,23 +2919,10 @@ void RenderProcessSelector(const ImVec4& accentColor) {
 void Init(HWND hwnd) { g_agentWindow = hwnd; }
 
 void Shutdown() {
-    StopPolling();
     if (g_agent.isRunning) g_agent.Stop();
     StopAllSubAgents();
     CleanupFinishedSubAgents();
 }
-
-void StartPolling() { TelegramBridge::StartPolling(); }
-void StopPolling() { TelegramBridge::StopPolling(); }
-bool IsPolling() { return g_telegramPolling; }
-
-void SetTelegramToken(const std::string& token) { g_telegramToken = token; }
-void SetTelegramChatId(const std::string& chatId) { g_telegramChatId = chatId; }
-void SetTelegramEnabled(bool enabled) { g_telegramEnabled = enabled; }
-
-const std::string& GetTelegramToken() { return g_telegramToken; }
-const std::string& GetTelegramChatId() { return g_telegramChatId; }
-bool IsTelegramEnabled() { return g_telegramEnabled; }
 
 bool IsExecuting() {
     CleanupFinishedSubAgents();

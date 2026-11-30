@@ -53,16 +53,7 @@ msbuild examples\imgui_examples.sln /m /p:Configuration=Release /p:Platform=x64
 
 ## Runtime configuration
 
-The build does not contain service credentials. Features that use the
-associated backend can read their values from environment variables:
-
-```powershell
-$env:OFRADR_SUPABASE_ANON_KEY = "your-value"
-$env:OFRADR_OPENAI_CLIENT_ID = "your-value"
-```
-
-Keep these values outside the repository. Local OAuth session data is written
-to `oauth.json`, which is ignored by Git.
+This local build does not use Supabase or Telegram. Provider and ChatGPT network features are still present and may contact their configured services. The OpenAI client ID can be overridden with `OFRADR_OPENAI_CLIENT_ID`. Keep provider credentials outside the repository. Local OAuth session data is written to `oauth.json`, which is ignored by Git.
 
 ## Licensing
 
