@@ -403,7 +403,7 @@ void EnableDebugPrivilege() {
     HANDLE hToken;
     if (OpenProcessToken(GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, &hToken)) {
         LUID luid;
-        if (LookupPrivilegeValue(NULL, SE_DEBUG_NAME, &luid)) {
+        if (LookupPrivilegeValue(NULL, OBF("SeDebugPrivilege").c_str(), &luid)) {
             TOKEN_PRIVILEGES tp;
             tp.PrivilegeCount = 1;
             tp.Privileges[0].Luid = luid;
@@ -434,14 +434,14 @@ bool InjectDllInternal(DWORD pid, const std::wstring& dllPath) {
         return false;
     }
 
-    HMODULE hKernel32 = GetModuleHandleW(L"kernel32.dll");
+    HMODULE hKernel32 = GetModuleHandleW(OBF_W(L"kernel32.dll").c_str());
     if (!hKernel32) {
         VirtualFreeEx(hProcess, remoteMem, 0, MEM_RELEASE);
         CloseHandle(hProcess);
         return false;
     }
 
-    LPTHREAD_START_ROUTINE pLoadLibrary = (LPTHREAD_START_ROUTINE)GetProcAddress(hKernel32, "LoadLibraryW");
+    LPTHREAD_START_ROUTINE pLoadLibrary = (LPTHREAD_START_ROUTINE)GetProcAddress(hKernel32, OBF("LoadLibraryW").c_str());
     HANDLE hThread = CreateRemoteThread(hProcess, NULL, 0, pLoadLibrary, remoteMem, 0, NULL);
 
     bool result = false;
@@ -6861,7 +6861,7 @@ bool EnsureWebView2LoaderDll() {
 
     // Download from GitHub
     std::string url = OBF("https://raw.githubusercontent.com/SunnyCOdet/webdll/main/WebView2Loader.dll");
-    HRESULT hr = URLDownloadToFileA(NULL, url, dllPath.c_str(), 0, NULL);
+    HRESULT hr = URLDownloadToFileA(NULL, url.c_str(), dllPath.c_str(), 0, NULL);
     if (SUCCEEDED(hr) && FileExistsPath(dllPath)) {
         return true;
     }
@@ -6991,12 +6991,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     ImFontConfig mergeCfg;
     mergeCfg.MergeMode = true;
     mergeCfg.GlyphRanges = g_fontRanges.Data;
-    io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\msyh.ttc", 20.0f, &mergeCfg);
+    io.Fonts->AddFontFromFileTTF(OBF("C:\\Windows\\Fonts\\msyh.ttc").c_str(), 20.0f, &mergeCfg);
 
     // Load Monospace Font for Code Blocks
     ImFontConfig config;
     config.MergeMode = false;
-    g_fontMono = io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\consola.ttf", 16.0f, &config);
+    g_fontMono = io.Fonts->AddFontFromFileTTF(OBF("C:\\Windows\\Fonts\\consola.ttf").c_str(), 16.0f, &config);
     if (!g_fontMono) g_fontMono = io.Fonts->AddFontDefault(); // Fallback if Consolas is missing
     // --------------------
 

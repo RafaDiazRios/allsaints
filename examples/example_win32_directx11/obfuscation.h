@@ -147,7 +147,7 @@ namespace ApiObf {
 namespace AntiDebug {
     inline void HideCurrentThread() {
         typedef NTSTATUS(NTAPI* pfnNtSetInformationThread)(HANDLE, ULONG, PVOID, ULONG);
-        auto fnNtSetInfoThread = RESOLVE_API(L"ntdll.dll", NtSetInformationThread, pfnNtSetInformationThread);
+        auto fnNtSetInfoThread = RESOLVE_API(OBF_W(L"ntdll.dll").c_str(), NtSetInformationThread, pfnNtSetInformationThread);
         if (fnNtSetInfoThread) {
             fnNtSetInfoThread(GetCurrentThread(), 0x11 /* ThreadHideFromDebugger */, nullptr, 0);
         }
@@ -169,9 +169,15 @@ namespace AntiDebug {
         if (isRemote) return true;
 
         // 4. Check for common Reverse Engineering window classes
-        const wchar_t* badClasses[] = { L"OLLYDBG", L"WinDbgFrameClass", L"ID", L"Qt5QWindowIcon" /* x64dbg/IDA */ };
-        for (auto cls : badClasses) {
-            if (FindWindowW(cls, nullptr)) return true;
+        {
+            std::wstring c1 = OBF_W(L"OLLYDBG");
+            std::wstring c2 = OBF_W(L"WinDbgFrameClass");
+            std::wstring c3 = OBF_W(L"ID");
+            std::wstring c4 = OBF_W(L"Qt5QWindowIcon");
+            if (FindWindowW(c1.c_str(), nullptr)) return true;
+            if (FindWindowW(c2.c_str(), nullptr)) return true;
+            if (FindWindowW(c3.c_str(), nullptr)) return true;
+            if (FindWindowW(c4.c_str(), nullptr)) return true;
         }
 
         return false;
