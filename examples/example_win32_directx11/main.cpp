@@ -403,7 +403,7 @@ void EnableDebugPrivilege() {
     HANDLE hToken;
     if (OpenProcessToken(GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, &hToken)) {
         LUID luid;
-        if (LookupPrivilegeValue(NULL, OBF("SeDebugPrivilege").c_str(), &luid)) {
+        if (LookupPrivilegeValueW(NULL, OBF_W(L"SeDebugPrivilege").c_str(), &luid)) {
             TOKEN_PRIVILEGES tp;
             tp.PrivilegeCount = 1;
             tp.Privileges[0].Luid = luid;
