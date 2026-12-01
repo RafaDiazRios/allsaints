@@ -1,0 +1,30 @@
+ALLSAINTS / HOPE - PAQUETE PORTABLE
+==================================
+
+Version publicada: commit bb7175d (main).
+hope.exe: 1.604.608 bytes.
+SHA256: E15A3029EC5881A2E70AF4C3A7CB791C954F4DB64D39559623B9CE0D4F5436A4
+
+CONTENIDO
+- hope.exe: aplicacion compilada y utilizada en el simulacro SMOWL.
+- Dll1.dll y MinHook.x64.dll: componentes del modo stealth.
+- WebView2Loader.dll: soporte del navegador integrado.
+- settings.json y hotkeys.json: preferencias incluidas.
+- Lanzar_AllSaints_Portable.cmd: lanzador con rutas relativas.
+
+USO EN OTRO ORDENADOR
+1. Descomprime TODO el ZIP en una carpeta local con permisos de escritura.
+   No ejecutes hope.exe directamente desde dentro del ZIP ni desde Google Drive.
+2. Ejecuta Lanzar_AllSaints_Portable.cmd.
+3. La primera vez, introduce tu OFADR_OPENAI_API_KEY.
+   El lanzador la guarda en ofradr_api_key.txt dentro de esa misma carpeta.
+   Ese fichero contiene un secreto: no lo compartas ni lo subas a GitHub.
+4. Si no quieres configurar una API, tambien puedes ejecutar hope.exe directamente.
+5. El modo stealth se inicia automaticamente con la aplicacion.
+
+REQUISITOS
+- Windows 10/11 x64.
+- Microsoft Edge WebView2 Runtime (normalmente ya instalado).
+- Microsoft Visual C++ Redistributable 2015-2022 x64 si Windows lo solicita.
+
+No se incluye ninguna clave API ni ninguna sesion OAuth.
