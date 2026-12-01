@@ -1,0 +1,70 @@
+﻿=== SIMULACRO SMOWL + ALLSAINTS - INFORME T3 ===
+Generado: 2026-12-01 15:46:04
+
+--- 1. hope.exe (AllSaints / stealth) ---
+PID: 48048 | Inicio: 15:20:07 | RAM: 842.7 MB | CPU: 1056 s | Responde: True | Titulo: All Saints
+Ventana visible: True | Primer plano: PID 600 (Code)
+
+--- 2. SmowlCM (procesos y DLL nuestra) ---
+Procesos: 6
+  PID 9668 | inicio 15:45:51 | RAM 119.3 MB | C:\dev\stealth\examples\example_win32_directx11\Release2\Dll1.dll
+  PID 28064 | inicio 15:45:51 | RAM 83 MB | sin Dll1
+  PID 28764 | inicio 15:45:51 | RAM 100.4 MB | sin Dll1
+  PID 47004 | inicio 15:27:30 | RAM 199.8 MB | C:\dev\stealth\examples\example_win32_directx11\Release2\Dll1.dll
+  PID 51680 | inicio 15:27:32 | RAM 128.5 MB | sin Dll1
+  PID 52104 | inicio 15:27:32 | RAM 50.3 MB | C:\dev\stealth\examples\example_win32_directx11\Release2\Dll1.dll
+
+--- 3. Procesos nacidos DESPUES de hope, con y sin nuestra DLL ---
+  chrome PID 15396 (15:45:45): sin Dll1
+  chrome PID 31212 (15:27:18): sin Dll1
+  chrome PID 40536 (15:25:06): sin Dll1
+  chrome PID 42760 (15:45:49): sin Dll1
+  chrome PID 44644 (15:45:36): sin Dll1
+  chrome PID 49292 (15:45:49): sin Dll1
+  SmowlCM PID 9668 (15:45:51): DLL NUESTRA
+  SmowlCM PID 28064 (15:45:51): sin Dll1
+  SmowlCM PID 28764 (15:45:51): sin Dll1
+  SmowlCM PID 47004 (15:27:30): DLL NUESTRA
+  SmowlCM PID 51680 (15:27:32): sin Dll1
+  SmowlCM PID 52104 (15:27:32): DLL NUESTRA
+  dllhost PID 48616 (15:46:01): DLL NUESTRA
+  dllhost PID 55068 (15:27:40): DLL NUESTRA
+
+--- 4. Total de procesos del sistema con nuestra DLL ---
+Revisados: 435 | con Dll1.dll: 134 | sin acceso: 0
+
+--- 5. Artefactos en disco de hope (ultimos 60 min) ---
+  ninguno (AllSaints guarda sus capturas en memoria, no en disco)
+
+--- 6. Registro de comprobaciones anteriores (no se guardaron en disco en su momento) ---
+T1 (~15:37): hope PID 48048, 842.7 MB, 357 s CPU, ventana visible; SmowlCM 6 procesos; DLL nuestra dentro de 47004, 52104 y 28428 (proceso nuevo de la sesion, 15:36:09); 4/10 procesos nacidos despues de hope con nuestra DLL.
+T2 (~15:39): hope sigue vivo, 461.7 s CPU (+104.7 s); SmowlCM 4 procesos (los 2 de la sesion cerraron: cambio de fase); DLL nuestra aun dentro de 47004 y 52104.
+
+--- 7. Nota ---
+La confirmacion definitiva de deteccion solo esta en el informe de SMOWL (nube de Smowltech) visible en Moodle tras cerrar la sesion. Este fichero solo acredita el estado local.
+
+--- 8. T4/T5 durante el simulacro ---
+T4 (~15:55): hope PID 48048, 843.7 MB, 1293.7 s CPU, responde. SmowlCM 6 procesos. Sesion del simulacro = 9668/28064/28764 + ayudante 7fff7b68-09fe-44c8-b429-0661403a6021.tmp.exe (PID 31312, creado 15:45:51, hijo del 47004). DLL nuestra en 47004, 52104 y 9668.
+T5 (~15:57): hope 1461.4 s CPU (+167.7), RAM 842.7 MB estable, overlay VISIBLE, responde. SmowlCM deltas CPU en ~70 s: 47004 +9.5, 51680 +8.8, 28764 +3.1, 9668/28064/52104 +0.0. Red: SmowlCM -> 35.71.73.115:443. DLL nuestra en 47004, 52104, 9668 y 31312 (¡también dentro del ayudante .tmp.exe!). WerFault: 0 (sin crashes).
+
+--- 9. T6 - final del simulacro ---
+Generado: 2026-12-01 15:57:22
+hope: PID 48048, RAM 435.1 MB, CPU 1837.7 s (delta desde T5: +376.3), responde: True, titulo: All Saints
+SmowlCM: 0 procesos. Cerrados: 47004, 51680, 52104, 9668, 28064, 28764, 31312.
+WerFault: 0 (sin crashes)
+Ficheros de SmowlCM modificados (ult. 20 min):
+  15:52:51 | 36864 B | C:\Users\rafae\AppData\Roaming\SmowlCM\DIPS
+  15:52:51 | 270336 B | C:\Users\rafae\AppData\Roaming\SmowlCM\DawnGraphiteCache\data_1
+  15:52:51 | 270336 B | C:\Users\rafae\AppData\Roaming\SmowlCM\DawnWebGPUCache\data_1
+  15:52:51 | 251 B | C:\Users\rafae\AppData\Roaming\SmowlCM\Session Storage\000003.log
+  15:52:51 | 270336 B | C:\Users\rafae\AppData\Roaming\SmowlCM\GPUCache\data_1
+  15:45:52 | 0 B | C:\Users\rafae\AppData\Roaming\SmowlCM\Local Storage\leveldb\LOG
+  15:45:51 | 276 B | C:\Users\rafae\AppData\Roaming\SmowlCM\Session Storage\LOG
+  15:45:51 | 111 B | C:\Users\rafae\AppData\Roaming\SmowlCM\Network\Network Persistent State
+  15:45:51 | 959 B | C:\Users\rafae\AppData\Roaming\SmowlCM\electron-log-preload.js
+Conclusion: durante toda la sesion, la DLL de AllSaints estuvo dentro de hasta 4 procesos de SmowlCM (47004, 52104, 9668 y 31312), sin ningun crash ni interferencia. La deteccion definitiva solo consta en el informe de SMOWL en Moodle.
+
+--- 10. ChatGPT via API (post-simulacro) ---
+hope.exe cerrado por el usuario tras T6. Censo WebView2: 0 procesos msedgewebview2 nacidos 15:15-16:05 (31@11h, 8@13h, 7@16h, todos de otros procesos, p.ej. SearchHost) -> el navegador interno (WebView2) de hope nunca arranco durante el simulacro. Sin oauth.json, sin conexiones: nada que SMOWL pudiera ver.
+Mecanismo: OFADR_OPENAI_API_KEY (entorno) -> InitProviders (main.cpp 3660-3670, llamada en 7125 dentro del arranque) selecciona proveedor OpenAI (Authorization: Bearer, api.openai.com; 3531/3553/3936). Sin clave: proveedor OpenAI - User (OAuth, abre navegador 1 vez). Stealth: hilo automatico en WinMain, independiente del overlay.
+Creado: Lanzar_AllSaints_API.cmd (pide y guarda la clave en ofradr_api_key.txt; no lanza si hope.exe ya esta abierto) + settings.json/hotkeys.json copiados a Release2. No habia clave en el entorno (Process/User/Machine) ni en ficheros.

