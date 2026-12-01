@@ -28,3 +28,8 @@ REQUISITOS
 - Microsoft Visual C++ Redistributable 2015-2022 x64 si Windows lo solicita.
 
 No se incluye ninguna clave API ni ninguna sesion OAuth.
+
+ICONO Y ACCESO DIRECTO
+- AllSaints.ico: icono propio incluido en el paquete.
+- Ejecuta Crear_AccesoDirecto_AllSaints.cmd para crear AllSaints.lnk en el Escritorio.
+- El acceso directo abre Lanzar_AllSaints_Portable.cmd, por lo que tambien configura la API.
