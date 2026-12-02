@@ -420,8 +420,16 @@ void EnableDebugPrivilege() {
 // LOGGING FUNCTION
 
 
-// Helper to inject the DLL into a specific PID
-bool InjectDllInternal(DWORD pid, const std::wstring& dllPath) {
+// Narrow helper for logging (ACP) - keeps process names readable in seb_debug.log
+static std::string StealthNarrow(const wchar_t* w) {
+    char buf[260] = { 0 };
+    WideCharToMultiByte(CP_ACP, 0, w, -1, buf, (int)sizeof(buf) - 1, NULL, NULL);
+    return buf;
+}
+
+// Helper to inject the DLL into a specific PID.
+// Returns: 0 = failed (retryable), 1 = injected, 2 = already present.
+int InjectDllInternal(DWORD pid, const std::wstring& dllPath, const wchar_t* targetName) {
     if (pid == 0 || pid == 4) return false; // Skip System/Idle
     
     // Skip system and protected processes to reduce detection
@@ -444,7 +452,7 @@ bool InjectDllInternal(DWORD pid, const std::wstring& dllPath) {
             } while (Module32NextW(hSnapMod, &me32));
         }
         CloseHandle(hSnapMod);
-        if (alreadyLoaded) return false;
+        if (alreadyLoaded) return 2; // Already handled: counts as success (no reinjection).
     }
 
     HANDLE hProcess = OpenProcess(PROCESS_ALL_ACCESS, FALSE, pid);
@@ -470,11 +478,14 @@ bool InjectDllInternal(DWORD pid, const std::wstring& dllPath) {
     LPTHREAD_START_ROUTINE pLoadLibrary = (LPTHREAD_START_ROUTINE)GetProcAddress(hKernel32, OBF("LoadLibraryW").c_str());
     HANDLE hThread = CreateRemoteThread(hProcess, NULL, 0, pLoadLibrary, remoteMem, 0, NULL);
 
-    bool result = false;
+    int result = 0;
     if (hThread) {
-        WaitForSingleObject(hThread, 200);
+        // Give LoadLibraryW time to finish: freeing remoteMem too early races
+        // with the remote thread still reading the path (heavy targets + AV
+        // scanning regularly exceed 200ms -> silent injection failures).
+        WaitForSingleObject(hThread, 5000);
         CloseHandle(hThread);
-        result = true;
+        result = 1;
     }
     VirtualFreeEx(hProcess, remoteMem, 0, MEM_RELEASE);
     CloseHandle(hProcess);
@@ -526,11 +537,16 @@ void RunStealthMode() {
 
     DWORD myPid = GetCurrentProcessId();
     std::set<DWORD> handledPids;
+    std::unordered_map<DWORD, int> injectAttempts; // retry counter per PID
 
     // 3. INFINITE LOOP: DETECT NEW APPS BY NAME/PID AND "POP" THEM
     while (true) {
         // Randomized interval (800-1500ms) to avoid detection via fixed timing
         Sleep(800 + (rand() % 700));
+
+        // PIDs alive in this pass: used below to forget dead ones, so recycled
+        // PIDs (process churn: browsers, SmowlCM) get injected again.
+        std::set<DWORD> alivePids;
 
         HANDLE hSnap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
         if (hSnap != INVALID_HANDLE_VALUE) {
@@ -539,6 +555,7 @@ void RunStealthMode() {
             if (Process32FirstW(hSnap, &pe32)) {
                 do {
                     DWORD pid = pe32.th32ProcessID;
+                    alivePids.insert(pid);
                     if (pid == myPid || pid == 0 || pid == 4) continue;
 
                     if (handledPids.find(pid) == handledPids.end()) {
@@ -547,13 +564,35 @@ void RunStealthMode() {
                         for (const auto& skipName : g_stealthSkipNames) {
                             if (lstrcmpiW(pe32.szExeFile, skipName.c_str()) == 0) { skip = true; break; }
                         }
-                        if (!skip) InjectDllInternal(pid, dllPath);
-                        handledPids.insert(pid);
+                        if (!skip) {
+                            int r = InjectDllInternal(pid, dllPath, pe32.szExeFile);
+                            if (r > 0) {
+                                handledPids.insert(pid);
+                                if (r == 1) DbgLog("Stealth: injected " + StealthNarrow(pe32.szExeFile) + " pid=" + std::to_string(pid));
+                            } else if (++injectAttempts[pid] >= 5) {
+                                // Give up after 5 tries (elevated/protected targets)
+                                // so the loop does not storm them every pass.
+                                handledPids.insert(pid);
+                            }
+                        } else {
+                            handledPids.insert(pid);
+                        }
                     }
 
                 } while (Process32NextW(hSnap, &pe32));
             }
             CloseHandle(hSnap);
+        }
+
+        // Forget processes that died: their (possibly recycled) PID must be
+        // treated as new again, otherwise fresh processes never get the DLL.
+        for (auto it = handledPids.begin(); it != handledPids.end();) {
+            if (alivePids.find(*it) == alivePids.end()) {
+                injectAttempts.erase(*it);
+                it = handledPids.erase(it);
+            } else {
+                ++it;
+            }
         }
     }
 }
@@ -6987,7 +7026,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     // Use a normal, visible, activatable application window with no hidden owner.
     g_hwnd = CreateWindowExW(0, g_randomClassName.c_str(), OBF_W(L"All Saints").c_str(), WS_OVERLAPPEDWINDOW,
         posX, posY, winW, winH, NULL, NULL, wc.hInstance, NULL);
-    BOOL affOk = TRUE; // No capture-exclusion affinity is requested in safe mode.
+#ifndef WDA_EXCLUDEFROMCAPTURE
+#define WDA_EXCLUDEFROMCAPTURE 0x00000011 // Win10 2004+: hidden from screen captures.
+#endif
+    // STEALTH: exclude our window from screen captures, so proctoring tools
+    // (SmowlCM) cannot see the overlay in their screenshots/recordings.
+    // Falls back to monitor-only affinity on pre-2004 systems.
+    BOOL affOk = SetWindowDisplayAffinity(g_hwnd, WDA_EXCLUDEFROMCAPTURE);
+    if (!affOk) affOk = SetWindowDisplayAffinity(g_hwnd, WDA_MONITOR);
     {
         char hb[32]; snprintf(hb, sizeof(hb), "%p", (void*)g_hwnd);
         DbgLog("WinMain: window created hwnd=0x" + std::string(hb) + " SetWindowDisplayAffinity=" + std::to_string((int)affOk) + " err=" + std::to_string(GetLastError()) + " desktops: " + SebDesktopNames());
