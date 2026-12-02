@@ -393,6 +393,7 @@ std::wstring GenerateRandomString(int length) {
 
 // Global variable to hold the random class name
 std::wstring g_randomClassName;
+std::wstring g_sessionTitle; // STEALTH: session-randomized window title (EnumWindows/Alt-Tab)
 
 // =========================================================
 // STEALTH / INJECTION LOGIC (DYNAMIC NAME DETECTION + LOGGING)
@@ -7007,10 +7008,26 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
     // Global low-level keyboard hook is installed after window creation.
 
-    // ============================================
-    // STEALTH CHANGE: Randomize Class, Empty Name
-    // ============================================
-    g_randomClassName = OBF_W(L"AllSaintsWindow");
+    // =====================================================
+    // STEALTH: session-randomized window class + title.
+    // EnumWindows / FindWindow / Alt-Tab will NOT see the fixed
+    // "AllSaintsWindow" / "All Saints" identities anymore, so
+    // SmowlCM-style proctors cannot track the overlay across
+    // sessions by window class or title.
+    // (Safe: the injected DLL identifies hope by process name,
+    //  read from the Local\ASConfig shared memory - it never
+    //  matches by class or title, verified via its imports:
+    //  EnumWindows + GetWindowThreadProcessId + GetWindowTextW.)
+    // =====================================================
+    {
+        unsigned long long seed = (unsigned long long)GetCurrentProcessId() * 0x9E3779B97F4A7C15ull
+                                ^ (GetTickCount64() << 13);
+        wchar_t sbuf[16], tbuf[32];
+        swprintf(sbuf, 16, L"%06X", (unsigned)(seed & 0xFFFFFFull));       // class suffix: 24 bits
+        swprintf(tbuf, 32, L"Window %04X", (unsigned)((seed >> 24) & 0xFFFFull)); // title: 16 bits
+        g_randomClassName = std::wstring(L"AS") + sbuf;   // e.g. "AS3F2A1B"
+        g_sessionTitle = tbuf;                            // e.g. "Window 8C2F"
+    }
 
     WNDCLASSEXW wc = { sizeof(wc), CS_CLASSDC, WndProc, 0, 0, GetModuleHandle(NULL), NULL, NULL, NULL, NULL, g_randomClassName.c_str(), NULL };
     RegisterClassExW(&wc);
@@ -7024,7 +7041,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     int posY = (screenH - winH) / 2;
 
     // Use a normal, visible, activatable application window with no hidden owner.
-    g_hwnd = CreateWindowExW(0, g_randomClassName.c_str(), OBF_W(L"All Saints").c_str(), WS_OVERLAPPEDWINDOW,
+    g_hwnd = CreateWindowExW(0, g_randomClassName.c_str(), g_sessionTitle.c_str(), WS_OVERLAPPEDWINDOW,
         posX, posY, winW, winH, NULL, NULL, wc.hInstance, NULL);
 #ifndef WDA_EXCLUDEFROMCAPTURE
 #define WDA_EXCLUDEFROMCAPTURE 0x00000011 // Win10 2004+: hidden from screen captures.
@@ -7036,7 +7053,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     if (!affOk) affOk = SetWindowDisplayAffinity(g_hwnd, WDA_MONITOR);
     {
         char hb[32]; snprintf(hb, sizeof(hb), "%p", (void*)g_hwnd);
-        DbgLog("WinMain: window created hwnd=0x" + std::string(hb) + " SetWindowDisplayAffinity=" + std::to_string((int)affOk) + " err=" + std::to_string(GetLastError()) + " desktops: " + SebDesktopNames());
+        DbgLog("WinMain: window created hwnd=0x" + std::string(hb) + " SetWindowDisplayAffinity=" + std::to_string((int)affOk) + " err=" + std::to_string(GetLastError()) + " class=" + StealthNarrow(g_randomClassName.c_str()) + " title=" + StealthNarrow(g_sessionTitle.c_str()) + " desktops: " + SebDesktopNames());
     }
 
     DXGI_SWAP_CHAIN_DESC sd = { 0 }; sd.BufferCount = 2; sd.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM; sd.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT; sd.OutputWindow = g_hwnd; sd.SampleDesc.Count = 1; sd.Windowed = TRUE; sd.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;

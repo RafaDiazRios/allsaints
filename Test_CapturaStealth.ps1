@@ -17,6 +17,13 @@ public struct RECT { public int Left; public int Top; public int Right; public i
 $hope = Get-Process -Name hope -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $hope) { Write-Output 'hope no esta corriendo'; exit 1 }
 
+# Restaurar/poner en primer plano (hope auto-oculta su overlay: si esta
+# minimizada, GetWindowRect da 158x26 en -21333,-21333 y el test miente)
+Add-Type -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);' -Name WShow -Namespace NShow
+[NShow.WShow]::ShowWindow($hope.MainWindowHandle, 9) | Out-Null   # SW_RESTORE
+[NShow.WShow]::SetForegroundWindow($hope.MainWindowHandle) | Out-Null
+Start-Sleep -Milliseconds 1500
+
 # 1. Affinity (criterio oficial)
 Add-Type -MemberDefinition '[DllImport("user32.dll")] public static extern bool GetWindowDisplayAffinity(IntPtr h, out uint a);' -Name WAff -Namespace NAff
 $aff = [uint32]0
