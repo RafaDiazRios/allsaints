@@ -17,6 +17,18 @@ for /f "usebackq delims=" %%a in ("%KEYFILE%") do set "OFRADR_OPENAI_API_KEY=%%a
 
 :LANZAR
 if not exist "%KEYFILE%" (> "%KEYFILE%" echo %OFRADR_OPENAI_API_KEY%)
+rem --- Stealth guard: hope.exe necesita Dll1.dll junto a el para inyectar ---
+if not exist "%DIR%hope.exe" (
+    echo ERROR: no existe hope.exe en %DIR%
+    pause
+    exit /b 1
+)
+if not exist "%DIR%Dll1.dll" (
+    echo ERROR: falta Dll1.dll junto a hope.exe. Sin ella el modo stealth no inyecta.
+    pause
+    exit /b 1
+)
+
 cd /d "%DIR%"
 start "AllSaints" "%DIR%hope.exe"
 echo.
