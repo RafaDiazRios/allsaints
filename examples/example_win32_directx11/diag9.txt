@@ -1,0 +1,26 @@
+--- time ---
+10:01:23
+
+   Id ProcessName      CPU
+   -- -----------      ---
+18144 link        35,46875
+24660 MSBuild       0,5625
+
+
+
+--- logsize ---
+
+Length LastWriteTime     
+------ -------------     
+ 17666 01/12/2026 9:59:50
+
+
+
+--- hope.exe ---
+
+Length LastWriteTime     
+------ -------------     
+     0 01/12/2026 9:59:53
+
+
+

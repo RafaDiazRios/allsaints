@@ -1,0 +1,43 @@
+time=11:25:56
+
+   Id ProcessName       CPU StartTime          
+   -- -----------       --- ---------          
+18144 link        1850,9375 01/12/2026 9:59:53 
+29608 link        531,28125 01/12/2026 11:01:16
+50112 MSBuild       0,34375 01/12/2026 11:00:54
+
+
+
+
+Length LastWriteTime      
+------ -------------      
+     0 01/12/2026 11:01:16
+
+
+
+--- your PS prompt state: last hope/MSBuild events ---
+
+FullName                                                                                                                                           Length   LastWriteTime      
+--------                                                                                                                                           ------   -------------      
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj                                                                        01/12/2026 11:01:15
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\example_.9F316E83.tlog                                                 01/12/2026 11:01:16
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\main.obj                                                      12194190 01/12/2026 11:01:09
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\agent.obj                                                     7449344  01/12/2026 11:01:11
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\imgui_impl_win32.obj                                          207229   01/12/2026 11:01:11
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\imgui_impl_dx11.obj                                           563968   01/12/2026 11:01:11
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\imgui_widgets.obj                                             1689869  01/12/2026 11:01:12
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\imgui_tables.obj                                              740713   01/12/2026 11:01:12
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\imgui_draw.obj                                                1323169  01/12/2026 11:01:13
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\imgui_demo.obj                                                1534235  01/12/2026 11:01:14
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\imgui.obj                                                     2432201  01/12/2026 11:01:15
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\hope.res                                                      764      01/12/2026 11:01:15
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\example_.9F316E83.tlog\example_win32_directx11.lastbuildstate 203      01/12/2026 11:00:55
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\example_.9F316E83.tlog\CL.read.1.tlog                         238658   01/12/2026 11:01:15
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\example_.9F316E83.tlog\CL.write.1.tlog                        5868     01/12/2026 11:01:15
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\example_.9F316E83.tlog\CL.command.1.tlog                      15062    01/12/2026 11:01:15
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\example_.9F316E83.tlog\rc.read.1.tlog                         166      01/12/2026 11:01:16
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\example_.9F316E83.tlog\rc.write.1.tlog                        356      01/12/2026 11:01:16
+G:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\Release2\obj\example_.9F316E83.tlog\rc.command.1.tlog                      610      01/12/2026 11:01:16
+
+
+

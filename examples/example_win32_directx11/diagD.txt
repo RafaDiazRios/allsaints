@@ -1,0 +1,53 @@
+time=10:30:54
+--- build processes ---
+
+   Id ProcessName      CPU
+   -- -----------      ---
+12028 cmd         0,046875
+12264 cmd           0,0625
+21056 cmd          0,03125
+22092 cmd          0,03125
+24672 cmd         0,046875
+25644 cmd          0,71875
+28532 cmd         0,078125
+29896 cmd           0,0625
+32288 cmd           0,0625
+34792 cmd         0,078125
+35396 cmd         0,046875
+36828 cmd           0,0625
+36844 cmd         0,046875
+40800 cmd          0,03125
+40816 cmd         0,046875
+40928 cmd         0,046875
+18144 link        693,4375
+24660 MSBuild       0,5625
+19524 powershell  1,515625
+21784 powershell    1,0625
+33376 powershell  3,359375
+43492 powershell       0,5
+45896 powershell   0,78125
+50072 powershell  1,171875
+53360 powershell  0,859375
+
+
+
+--- hope.exe ---
+
+Length LastWriteTime     
+------ -------------     
+     0 01/12/2026 9:59:53
+
+
+
+--- report (last 10) ---
+      vea la declaraci??n de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7692,51): warning C4456: la declaraci??n de 'lock' oculta la declaraci??n local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaraci??n de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7966,53): warning C4456: la declaraci??n de 'lock' oculta la declaraci??n local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaraci??n de 'lock'
+  
+

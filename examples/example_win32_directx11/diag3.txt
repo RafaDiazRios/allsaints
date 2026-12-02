@@ -1,0 +1,21 @@
+--- time ---
+09:18:23
+--- msbuild/cl ---
+
+   Id ProcessName       CPU WorkingSet64
+   -- -----------       --- ------------
+26496 link        30,703125      9449472
+65064 MSBuild       0,71875     50380800
+
+
+
+--- hope.exe ---
+
+Length LastWriteTime     
+------ -------------     
+     0 01/12/2026 9:17:04
+
+
+
+--- markers ---
+

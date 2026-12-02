@@ -1,0 +1,19 @@
+watcher2_started 09:08:14
+build_flag_found=True waitedSeconds=10
+exe_exists=False
+---- result2.txt ----
+NO_EXE
+---- buildlog2.txt (last 12 lines) ----
+  (compilando archivo de origen "main.cpp")
+watcher2_finished
+Ethical Hacking\allsaints\examples\svg\miniz.c(4841,61):
+      considere la posibilidad de usar la instrucci??n "if constexpr" en su lugar
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(5750,51): warning C4127: la expresi??n condicional es constante [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(5750,51):
+      considere la posibilidad de usar la instrucci??n "if constexpr" en su lugar
+  
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\d3d10.h(7091,10): error C1083: No se puede abrir el archivo incluir: 'd3d10misc.h': No such file or directory [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  

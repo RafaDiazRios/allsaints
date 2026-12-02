@@ -1,0 +1,25 @@
+time=11:53:50
+
+   Id ProcessName      CPU
+   -- -----------      ---
+39460 link        264,0625
+42424 MSBuild     0,578125
+
+
+
+
+Length LastWriteTime      
+------ -------------      
+     0 01/12/2026 11:42:24
+
+
+
+--- Release2 ---
+
+Name     Length
+----     ------
+obj            
+hope.exe 0     
+
+
+

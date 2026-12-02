@@ -1,0 +1,86 @@
+Versión de MSBuild 17.14.60+43b635718 para .NET Framework
+
+cl : línea de comandos  warning D9025: invalidando '/Zi' con '/Z7' [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  imgui.cpp
+  imgui_demo.cpp
+  imgui_draw.cpp
+  imgui_tables.cpp
+  imgui_widgets.cpp
+  imgui_impl_dx11.cpp
+  imgui_impl_win32.cpp
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\d3d10.h(7091,10): error C1083: No se puede abrir el archivo incluir: 'd3d10misc.h': No such file or directory [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "../../backends/imgui_impl_dx11.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\backends\imgui_impl_win32.cpp(92,10): error C1083: No se puede abrir el archivo incluir: 'dwmapi.h': No such file or directory [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  agent.cpp
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\obfuscation.h(3,10): error C1083: No se puede abrir el archivo incluir: 'winternl.h': No such file or directory [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "agent.cpp")
+  
+  main.cpp
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(294,9): warning C4456: la declaración de 'name' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(267,8):
+      vea la declaración de 'name'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1265,24): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1287,20): warning C4244: '=': conversión de 'float' a 'unsigned int'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1288,20): warning C4244: '=': conversión de 'float' a 'unsigned int'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1289,20): warning C4244: '=': conversión de 'float' a 'unsigned int'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1487,12): warning C4244: 'inicializando': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1495,12): warning C4244: 'inicializando': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1537,26): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(2631,29): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(2635,29): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(2639,30): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(2643,31): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvgrast.h(334,65): warning C4244: 'argumento': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvgrast.h(334,82): warning C4244: 'argumento': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4648,57): warning C4127: la expresión condicional es constante [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4648,57):
+      considere la posibilidad de usar la instrucción "if constexpr" en su lugar
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4741,53): warning C4127: la expresión condicional es constante [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4741,53):
+      considere la posibilidad de usar la instrucción "if constexpr" en su lugar
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4841,61): warning C4127: la expresión condicional es constante [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4841,61):
+      considere la posibilidad de usar la instrucción "if constexpr" en su lugar
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(5750,51): warning C4127: la expresión condicional es constante [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(5750,51):
+      considere la posibilidad de usar la instrucción "if constexpr" en su lugar
+  
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\d3d10.h(7091,10): error C1083: No se puede abrir el archivo incluir: 'd3d10misc.h': No such file or directory [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  

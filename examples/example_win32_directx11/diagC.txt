@@ -1,0 +1,42 @@
+time=10:22:17
+SIZE=0
+BUILT=12/01/2026 09:59:53
+VERSIONINFO: Product= | FileVer= | Original= | Desc=
+--- final_report3 ---
+watcher3_started 10:08:34
+attempt 1 begin 10:08:54
+attempt 1 cmd_exit=10:08:57 exitcode=0
+exe_exists=True
+exe_length=0
+exe_time=2026-12-01 09:59:53
+---- result3 ----
+MT_EXTRACT_OK
+---- embedded manifest (from hope.exe) ----
+---- end embedded manifest ----
+---- buildlog3.txt (last 25 lines) ----
+  
+watcher3_finished
+l Hacking\allsaints\examples\example_win32_directx11\main.cpp(7428,17): warning C4456: la declaraci??n de 'screenH' oculta la declaraci??n local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(6981,9):
+      vea la declaraci??n de 'screenH'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7664,49): warning C4456: la declaraci??n de 'lock' oculta la declaraci??n local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaraci??n de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7669,51): warning C4456: la declaraci??n de 'lock' oculta la declaraci??n local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaraci??n de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7687,49): warning C4456: la declaraci??n de 'lock' oculta la declaraci??n local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaraci??n de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7692,51): warning C4456: la declaraci??n de 'lock' oculta la declaraci??n local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaraci??n de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7966,53): warning C4456: la declaraci??n de 'lock' oculta la declaraci??n local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaraci??n de 'lock'
+  

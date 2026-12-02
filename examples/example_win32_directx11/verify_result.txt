@@ -1,0 +1,4 @@
+verifier_started 09:00:38
+flag_exists=True waitedSeconds=0
+exe_exists=False
+verifier_finished

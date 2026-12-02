@@ -1,0 +1,159 @@
+Versión de MSBuild 17.14.60+43b635718 para .NET Framework
+
+cl : línea de comandos  warning D9025: invalidando '/Zi' con '/Z7' [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  imgui.cpp
+  imgui_demo.cpp
+  imgui_draw.cpp
+  imgui_tables.cpp
+  imgui_widgets.cpp
+  imgui_impl_dx11.cpp
+  imgui_impl_win32.cpp
+  agent.cpp
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\agent.cpp(2894,17): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include\algorithm(3800,24): warning C4244: '=': conversión de 'int' a 'char'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "agent.cpp")
+      C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include\algorithm(3800,24):
+      el contexto de creación de instancias de la plantilla (el más antiguo primero) es
+          g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\agent.cpp(131,10):
+          Vea la referencia a la creación de una instancia de la función plantilla "_OutIt std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<_Elem>>>,std::_String_iterator<std::_String_val<std::_Simple_types<_Elem>>>,int(__cdecl *)(int)>(const _InIt,const _InIt,_OutIt,_Fn)" que se está compilando
+          with
+          [
+              _OutIt=std::_String_iterator<std::_String_val<std::_Simple_types<char>>>,
+              _Elem=char,
+              _InIt=std::_String_iterator<std::_String_val<std::_Simple_types<char>>>,
+              _Fn=int (__cdecl *)(int)
+          ]
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\agent.cpp(83,20): warning C4505: 'Agent::`anonymous-namespace'::Base64Decode': se ha quitado la función sin referencia con vinculación interna [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  main.cpp
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(294,9): warning C4456: la declaración de 'name' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(267,8):
+      vea la declaración de 'name'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1265,24): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1287,20): warning C4244: '=': conversión de 'float' a 'unsigned int'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1288,20): warning C4244: '=': conversión de 'float' a 'unsigned int'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1289,20): warning C4244: '=': conversión de 'float' a 'unsigned int'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1487,12): warning C4244: 'inicializando': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1495,12): warning C4244: 'inicializando': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(1537,26): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(2631,29): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(2635,29): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(2639,30): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvg.h(2643,31): warning C4244: '=': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvgrast.h(334,65): warning C4244: 'argumento': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\nanosvgrast.h(334,82): warning C4244: 'argumento': conversión de 'double' a 'float'; posible pérdida de datos [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4648,57): warning C4127: la expresión condicional es constante [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4648,57):
+      considere la posibilidad de usar la instrucción "if constexpr" en su lugar
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4741,53): warning C4127: la expresión condicional es constante [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4741,53):
+      considere la posibilidad de usar la instrucción "if constexpr" en su lugar
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4841,61): warning C4127: la expresión condicional es constante [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(4841,61):
+      considere la posibilidad de usar la instrucción "if constexpr" en su lugar
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(5750,51): warning C4127: la expresión condicional es constante [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+  (compilando archivo de origen "main.cpp")
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\svg\miniz.c(5750,51):
+      considere la posibilidad de usar la instrucción "if constexpr" en su lugar
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(4365,19): warning C4189: 'g': la variable local se ha inicializado pero no se hace referencia a ella [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(4441,19): warning C4189: 'g': la variable local se ha inicializado pero no se hace referencia a ella [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(4524,19): warning C4189: 'g': la variable local se ha inicializado pero no se hace referencia a ella [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(4973,50): warning C4389: '==': no coinciden signed/unsigned [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(4980,31): warning C4389: '==': no coinciden signed/unsigned [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(4987,31): warning C4389: '==': no coinciden signed/unsigned [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(4994,31): warning C4389: '==': no coinciden signed/unsigned [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(5028,31): warning C4389: '==': no coinciden signed/unsigned [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(5051,31): warning C4389: '==': no coinciden signed/unsigned [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(5065,31): warning C4389: '==': no coinciden signed/unsigned [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(5121,22): warning C4456: la declaración de 'ctrlDown' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(4967,18):
+      vea la declaración de 'ctrlDown'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(4964,18): warning C4189: 'isKeyUp': la variable local se ha inicializado pero no se hace referencia a ella [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7218,74): warning C4456: la declaración de 'lock' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7195,41):
+      vea la declaración de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7251,73): warning C4456: la declaración de 'lock' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7195,41):
+      vea la declaración de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7256,75): warning C4456: la declaración de 'lock' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7195,41):
+      vea la declaración de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7347,69): warning C4456: la declaración de 'lock' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7195,41):
+      vea la declaración de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7352,71): warning C4456: la declaración de 'lock' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7195,41):
+      vea la declaración de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7364,35): warning C4456: la declaración de 'b' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7004,22):
+      vea la declaración de 'b'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7427,17): warning C4456: la declaración de 'screenW' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(6980,9):
+      vea la declaración de 'screenW'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7428,17): warning C4456: la declaración de 'screenH' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(6981,9):
+      vea la declaración de 'screenH'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7664,49): warning C4456: la declaración de 'lock' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaración de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7669,51): warning C4456: la declaración de 'lock' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaración de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7687,49): warning C4456: la declaración de 'lock' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaración de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7692,51): warning C4456: la declaración de 'lock' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaración de 'lock'
+  
+g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7966,53): warning C4456: la declaración de 'lock' oculta la declaración local anterior [g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\example_win32_directx11.vcxproj]
+      g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37):
+      vea la declaración de 'lock'
+  

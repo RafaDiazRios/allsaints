@@ -1,0 +1,10 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.41
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+=== Restoring NuGet packages ===
+Detecci¢n autom tica de MSBuild: se usar  la versi¢n de msbuild "17.14.60.43110" de "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\Bin".
+Restoring NuGet package Microsoft.Web.WebView2.1.0.3965-prerelease.
+Restoring NuGet package nlohmann.json.3.12.0.
+^C¨Desea terminar el trabajo por lotes (S/N)? 

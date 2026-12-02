@@ -1,0 +1,18 @@
+time=10:46:33
+
+   Id ProcessName       CPU
+   -- -----------       ---
+18144 link        1023,5625
+
+
+
+--- Release2 ---
+
+--- report ---
+watcher3_started 10:46:06
+attempt 1 begin 10:46:26
+attempt 1 cmd_exit=10:46:28 exitcode=0
+attempt 1 failed; result3: NO_EXE
+attempt 1 leftover procs: 
+attempt 1 logtail:       g:\Mi unidad\Ethical Hacking\allsaints\examples\example_win32_directx11\main.cpp(7549,37): |       vea la declaraci??n de 'lock' |   
+
