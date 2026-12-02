@@ -336,7 +336,7 @@ static ICoreWebView2* g_webview = nullptr;
 static ICoreWebView2Environment* g_webviewEnv = nullptr;
 static std::atomic<bool> g_browserInitialized{ false };
 static std::atomic<bool> g_browserInitializing{ false };
-static std::string g_browserUrlBuffer = "https://www.google.com";
+static std::string g_browserUrlBuffer = "https://chatgpt.com/es-ES/"; // UX: abre directamente en ChatGPT
 static std::string g_browserDisplayUrl = "";
 static std::atomic<bool> g_browserCanGoBack{ false };
 static std::atomic<bool> g_browserCanGoForward{ false };
