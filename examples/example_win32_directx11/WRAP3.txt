@@ -1,0 +1,11 @@
+wrap3=16:57:46
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.45
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+Lanzador_Examen.cpp
+
+lanzador local: True | 118784 bytes
+APP antes: 0
+--- lanzar desde local (app cerrada) ---

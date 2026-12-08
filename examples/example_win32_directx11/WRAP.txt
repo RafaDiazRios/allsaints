@@ -1,20 +1,14 @@
-wrap=16:56:39
---- compilar lanzador ---
+wrap=16:57:05
+--- compilar lanzador (con user32) ---
 **********************************************************************
 ** Visual Studio 2022 Developer Command Prompt v17.14.45
 ** Copyright (c) 2025 Microsoft Corporation
 **********************************************************************
 [vcvarsall.bat] Environment initialized for: 'x64'
 Lanzador_Examen.cpp
-Lanzador_Examen.obj : error LNK2019: s?mbolo externo __imp_wsprintfW sin resolver al que se hace referencia en la funci?n wWinMain
-Lanzador_Examen.obj : error LNK2019: s?mbolo externo __imp_MessageBoxW sin resolver al que se hace referencia en la funci?n wWinMain
-C:\Users\rafae\OneDrive\Escritorio\SystemPrep.exe : fatal error LNK1120: 2 externos sin resolver
 
-lanzador existe: False | 0 bytes
-APP antes del test: 1 instancia(s)
---- test 1: lanzador con app YA abierta (no debe duplicar) ---
-tras test 1: 1 instancia(s) (esperado: 1)
---- test 2: lanzador con app cerrada (debe lanzar /hidden) ---
-tras test 2: 0 instancia(s) (esperado: 1)
-
---- git commit ---
+lanzador existe: True | 118784 bytes
+APP antes del test: 0 instancia(s)
+--- test 1: app YA abierta (no debe duplicar) ---
+tras test 1: 0 instancia(s) (esperado: 1)
+--- test 2: app cerrada (debe lanzar /hidden) ---
