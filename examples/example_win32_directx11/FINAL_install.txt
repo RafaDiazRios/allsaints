@@ -1,0 +1,48 @@
+final=13:43:12
+APP corriendo: 1 instancia(s)
+
+    Id StartTime                CPU MainWindowTitle
+    -- ---------                --- ---------------
+184620 08/12/2026 13:40:03 9,546875                
+
+
+
+svchost.exe: 1606144 bytes | SHA256: ACED3923DFC87710A016DFB00613C362B6D2901ACC42DC6031A1A2C9E28C644A
+ZIP regenerado: 904048 bytes con 11 ficheros
+--- Release2 ahora ---
+Dll1.dll:114176
+hotkeys.json:1157
+MinHook.x64.dll:15360
+settings.json:260
+svchost.exe:1606144
+WebView2Loader.dll:159296
+
+--- dist ahora ---
+AllSaints-portable.zip:904048
+AllSaints.ico:41086
+Crear_AccesoDirecto_AllSaints.cmd:666
+Dll1.dll:114176
+EstaCorriendo_AllSaints.ps1:475
+hotkeys.json:1157
+Lanzar_AllSaints_Portable.cmd:1448
+LEEME-PORTABLE.txt:1878
+MinHook.x64.dll:15360
+settings.json:260
+svchost.exe:1606144
+WebView2Loader.dll:159296
+
+--- seb_debug.log ultimas 12 ---
+13:43:05.807 [tid=159804] CheckDesktopJump: input=[Default] thread=[Default]
+13:43:06.845 [tid=159804] CheckDesktopJump: input=[Default] thread=[Default]
+13:43:07.374 [tid=33896] Stealth: injected chrome.exe pid=63296
+13:43:07.851 [tid=159804] CheckDesktopJump: input=[Default] thread=[Default]
+13:43:08.884 [tid=159804] CheckDesktopJump: input=[Default] thread=[Default]
+13:43:09.018 [tid=33896] Stealth: injected OpenConsole.exe pid=45092
+13:43:09.369 [tid=33896] Stealth: injected powershell.exe pid=10680
+13:43:09.551 [tid=159804] HEARTBEAT tick=612380390 hwnd=0x0000000005220FD2 valid=1 visible=0 iconic=0 fg=0000000000160950 mode=0 state=1 browserInit=1 proxy=0 desktops: thread=Default input=Default
+13:43:09.917 [tid=159804] CheckDesktopJump: input=[Default] thread=[Default]
+13:43:10.952 [tid=159804] CheckDesktopJump: input=[Default] thread=[Default]
+13:43:11.985 [tid=159804] CheckDesktopJump: input=[Default] thread=[Default]
+13:43:13.017 [tid=159804] CheckDesktopJump: input=[Default] thread=[Default]
+
+--- git ---

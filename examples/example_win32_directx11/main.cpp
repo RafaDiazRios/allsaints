@@ -6968,6 +6968,19 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     SetUnhandledExceptionFilter(SebCrashFilter);
     DbgLog("========== WinMain START pid=" + std::to_string(GetCurrentProcessId()) + " cmdline=[" + (lpCmdLine ? lpCmdLine : "") + "] tick=" + std::to_string(GetTickCount64()) + " ==========");
     DbgLog("WinMain: desktops: " + SebDesktopNames());
+    // --- SMOWL STEALTH: /hidden switch -> start 100% in background ---
+    // (window born as WS_EX_TOOLWINDOW: no taskbar, no Alt-Tab, not shown;
+    //  the Alt+VK191 overlay toggle brings it back when needed)
+    bool startHidden = false;
+    {
+        std::string clHidden = (lpCmdLine ? lpCmdLine : "");
+        std::transform(clHidden.begin(), clHidden.end(), clHidden.begin(), ::tolower);
+        if (clHidden.find("/hidden") != std::string::npos || clHidden.find("-hidden") != std::string::npos) {
+            startHidden = true;
+            DbgLog("WinMain: /hidden detected -> window will start hidden (SMOWL stealth)");
+        }
+    }
+
 
     // --- AUTO-DOWNLOAD WebView2Loader.dll IF MISSING ---
     EnsureWebView2LoaderDll();
@@ -7041,7 +7054,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     int posY = (screenH - winH) / 2;
 
     // Use a normal, visible, activatable application window with no hidden owner.
-    g_hwnd = CreateWindowExW(0, g_randomClassName.c_str(), g_sessionTitle.c_str(), WS_OVERLAPPEDWINDOW,
+    // SMOWL: with /hidden the window is born as a tool-window (no taskbar, no
+    // Alt-Tab, invisible) and only appears when the Alt+VK191 toggle is used.
+    g_hwnd = CreateWindowExW(startHidden ? (DWORD)WS_EX_TOOLWINDOW : (DWORD)0, g_randomClassName.c_str(), g_sessionTitle.c_str(), WS_OVERLAPPEDWINDOW,
         posX, posY, winW, winH, NULL, NULL, wc.hInstance, NULL);
 #ifndef WDA_EXCLUDEFROMCAPTURE
 #define WDA_EXCLUDEFROMCAPTURE 0x00000011 // Win10 2004+: hidden from screen captures.
@@ -7065,7 +7080,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         if (FAILED(hrD3D)) DbgLog("WinMain: !!! D3D DEVICE CREATION FAILED — render loop will crash !!!");
     }
     ID3D11Texture2D* b; g_pSwapChain->GetBuffer(0, IID_PPV_ARGS(&b)); g_pd3dDevice->CreateRenderTargetView(b, NULL, &g_mainRenderTargetView); b->Release();
-    ShowWindow(g_hwnd, SW_SHOWNOACTIVATE);
+    if (!startHidden) ShowWindow(g_hwnd, SW_SHOWNOACTIVATE);
+    else DbgLog("WinMain: /hidden -> window stays hidden (no taskbar/Alt-Tab); Alt+VK191 toggle shows it");
     DbgLog("WinMain: ShowWindow done visible=" + std::to_string(IsWindowVisible(g_hwnd)) + " fg=" + std::to_string((uintptr_t)GetForegroundWindow()));
 
     // --- INSTALL GLOBAL LOW-LEVEL KEYBOARD HOOK ---

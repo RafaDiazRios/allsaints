@@ -16,7 +16,7 @@ if (-not ('NCap2.WCap2' -as [type])) {
 $end = (Get-Date).AddSeconds($Seconds)
 $prevHopePid = 0
 while ((Get-Date) -lt $end) {
-    $hope = Get-Process -Name hope -ErrorAction SilentlyContinue | Select-Object -First 1
+    $hope = Get-Process -Name svchost -ErrorAction SilentlyContinue | Where-Object { $_.Path -like 'C:\dev\stealth*' } | Select-Object -First 1
     $hopePart = 'hope: NO'
     if ($hope) {
         if ($prevHopePid -ne 0 -and $hope.Id -ne $prevHopePid) {
@@ -24,7 +24,8 @@ while ((Get-Date) -lt $end) {
         }
         $aff = [uint32]0
         try { [NCap2.WCap2]::GetWindowDisplayAffinity($hope.MainWindowHandle, [ref]$aff) | Out-Null } catch {}
-        $hopePart = 'hope: PID{0}({1}) tit="{2}"' -f $hope.Id, ('0x{0:X}' -f $aff), $hope.MainWindowTitle
+        $hTitle = $hope.MainWindowTitle; if (-not $hTitle) { $hTitle = '(oculta: /hidden)' }
+        $hopePart = 'hope: PID{0}({1}) tit="{2}"' -f $hope.Id, ('0x{0:X}' -f $aff), $hTitle
         $prevHopePid = $hope.Id
     } elseif ($prevHopePid -ne 0) {
         Add-Content -LiteralPath $log ('>>> hope CERRADO (era PID ' + $prevHopePid + ')')

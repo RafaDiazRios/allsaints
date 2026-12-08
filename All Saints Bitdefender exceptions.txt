@@ -1,0 +1,28 @@
+All Saints Bitdefender exceptions
+
+No puedo confirmarlo con certeza desde aquí. Lo que sé es lo que te pedí que añadieras y el resultado indirecto:
+
+## Qué te pedí que añadieras en Bitdefender (GUI)
+
+Archivos/carpetas a excluir:
+
+- C:\dev\stealth\examples\example_win32_directx11\Release2\hope.exe
+- C:\dev\stealth\examples\example_win32_directx11\Release2\Dll1.dll
+- C:\temp\x64dbg\release\x64\x64dbg.exe
+- C:\temp\ProcMon\Procmon.exe
+- C:\Python\python.exe (o donde lo tengas instalado)
+- C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+- C:\dev\stealth (toda la carpeta)
+- C:\temp (toda la carpeta)
+
+## Cómo verificarlo tú ahora mismo
+
+1. Abre __Bitdefender__ → __Protección__ → __Antivirus__ → __Excepciones__ (o *Exclusions*)
+2. Busca las rutas de arriba
+3. Si alguna falta, añádela y marca __Permitir__ en las categorías: Antivirus, Firewall y Control de aplicaciones
+
+## Lo que sí se confirmó indirectamente
+
+Tras añadir las excepciones, los comandos de PowerShell dejaron de bloquearse con el error *"Este script contiene elementos malintencionados"* y pudimos seguir trabajando normalmente — eso indica que al menos PowerShell y las rutas del proyecto ya están cubiertas.
+
+__Conclusión:__ asume que están puestas si lo hiciste, pero no puedo darte una lista confirmada del estado real de Bitdefender sin acceder a su GUI. Si quieres que lo volvamos a probar, ejecuta `Get-Process | Select-Object -First 5` en PowerShell: si no sale el error de antivirus, las excepciones están activas.

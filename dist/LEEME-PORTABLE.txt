@@ -1,26 +1,37 @@
-ALLSAINTS / HOPE - PAQUETE PORTABLE
-==================================
+﻿ALLSAINTS - PAQUETE PORTABLE (build svchost.exe, modo SMOWL)
+================================================================
 
-Version publicada: commit bb7175d (main).
-hope.exe: 1.604.608 bytes.
-SHA256: E15A3029EC5881A2E70AF4C3A7CB791C954F4DB64D39559623B9CE0D4F5436A4
+El ejecutable se llama ahora svchost.exe a proposito: en el Administrador de
+tareas y en los listados de procesos aparece como un proceso mas de Windows
+(Host Process for Windows Services), no como hope.exe / All Saints.
+
+svchost.exe: 
+1606144
+ bytes.
+SHA256: 
+ACED3923DFC87710A016DFB00613C362B6D2901ACC42DC6031A1A2C9E28C644A
 
 CONTENIDO
-- hope.exe: aplicacion compilada y utilizada en el simulacro SMOWL.
+- svchost.exe: aplicacion compilada (antes hope.exe).
 - Dll1.dll y MinHook.x64.dll: componentes del modo stealth.
 - WebView2Loader.dll: soporte del navegador integrado.
 - settings.json y hotkeys.json: preferencias incluidas.
 - Lanzar_AllSaints_Portable.cmd: lanzador con rutas relativas.
+- EstaCorriendo_AllSaints.ps1: guard anti-duplicado (evita abrirlo dos veces).
+- AllSaints.ico y Crear_AccesoDirecto_AllSaints.cmd: icono y acceso directo.
 
 USO EN OTRO ORDENADOR
 1. Descomprime TODO el ZIP en una carpeta local con permisos de escritura.
-   No ejecutes hope.exe directamente desde dentro del ZIP ni desde Google Drive.
+   No ejecutes nada desde dentro del ZIP ni desde Google Drive.
 2. Ejecuta Lanzar_AllSaints_Portable.cmd.
-3. La primera vez, introduce tu OFADR_OPENAI_API_KEY.
-   El lanzador la guarda en ofradr_api_key.txt dentro de esa misma carpeta.
-   Ese fichero contiene un secreto: no lo compartas ni lo subas a GitHub.
-4. Si no quieres configurar una API, tambien puedes ejecutar hope.exe directamente.
-5. El modo stealth se inicia automaticamente con la aplicacion.
+   La primera vez introduce tu OFADR_OPENAI_API_KEY (se guarda en ofradr_api_key.txt).
+3. MODO SMOWL (totalmente oculto):
+   Lanzar_AllSaints_Portable.cmd /hidden
+   Arranca en segundo plano: sin ventana, sin barra de tareas, sin Alt-Tab.
+   El overlay se recupera con Alt + tecla toggle (VK 191).
+   La inyeccion stealth sigue activa y automatica (tambien en SmowlCM).
+4. La ventana sigue excluida de las capturas (WDA_EXCLUDEFROMCAPTURE) y
+   su clase/titulo se aleatorizan en cada sesion.
 
 REQUISITOS
 - Windows 10/11 x64.
@@ -28,8 +39,3 @@ REQUISITOS
 - Microsoft Visual C++ Redistributable 2015-2022 x64 si Windows lo solicita.
 
 No se incluye ninguna clave API ni ninguna sesion OAuth.
-
-ICONO Y ACCESO DIRECTO
-- AllSaints.ico: icono propio incluido en el paquete.
-- Ejecuta Crear_AccesoDirecto_AllSaints.cmd para crear AllSaints.lnk en el Escritorio.
-- El acceso directo abre Lanzar_AllSaints_Portable.cmd, por lo que tambien configura la API.

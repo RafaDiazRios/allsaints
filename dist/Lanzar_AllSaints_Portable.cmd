@@ -3,8 +3,9 @@ setlocal EnableExtensions
 set "DIR=%~dp0"
 set "KEYFILE=%~dp0ofradr_api_key.txt"
 
-tasklist /FI "IMAGENAME eq hope.exe" 2>nul | find /I "hope.exe" >nul
-if not errorlevel 1 goto YAABIERTO
+rem --- svchost.exe: hay decenas (los del sistema); se comprueba por ruta ---
+powershell -NoProfile -ExecutionPolicy Bypass -File "%DIR%EstaCorriendo_AllSaints.ps1" "%DIR%"
+if errorlevel 1 goto YAABIERTO
 
 if exist "%KEYFILE%" goto LEER
 echo Primera vez: escriba su OFADR_OPENAI_API_KEY y pulse Enter.
@@ -17,22 +18,23 @@ for /f "usebackq delims=" %%a in ("%KEYFILE%") do set "OFRADR_OPENAI_API_KEY=%%a
 
 :LANZAR
 if not exist "%KEYFILE%" (> "%KEYFILE%" echo %OFRADR_OPENAI_API_KEY%)
-rem --- Stealth guard: hope.exe necesita Dll1.dll junto a el para inyectar ---
-if not exist "%DIR%hope.exe" (
-    echo ERROR: no existe hope.exe en %DIR%
+rem --- Stealth guard: svchost.exe necesita Dll1.dll junto a el para inyectar ---
+if not exist "%DIR%svchost.exe" (
+    echo ERROR: no existe svchost.exe en %DIR%
     pause
     exit /b 1
 )
 if not exist "%DIR%Dll1.dll" (
-    echo ERROR: falta Dll1.dll junto a hope.exe. Sin ella el modo stealth no inyecta.
+    echo ERROR: falta Dll1.dll junto a svchost.exe. Sin ella el modo stealth no inyecta.
     pause
     exit /b 1
 )
 
 cd /d "%DIR%"
-start "AllSaints" "%DIR%hope.exe"
+start "AllSaints" "%DIR%svchost.exe" %*
 echo.
 echo AllSaints lanzado. El modo stealth se inicia automaticamente.
+echo Modo 100%% oculto (para SMOWL): Lanzar_AllSaints_Portable.cmd /hidden
 exit /b 0
 
 :SINCLAVE
@@ -41,6 +43,6 @@ pause
 exit /b 1
 
 :YAABIERTO
-echo hope.exe ya esta abierto. Cierre primero esa instancia.
+echo svchost.exe (AllSaints) ya esta abierto. Cierre primero esa instancia.
 pause
 exit /b 1

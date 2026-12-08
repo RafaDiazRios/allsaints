@@ -14,7 +14,7 @@ Add-Type -MemberDefinition @'
 public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
 '@ -Name WCap -Namespace NCap
 
-$hope = Get-Process -Name hope -ErrorAction SilentlyContinue | Select-Object -First 1
+$hope = Get-Process -Name svchost -ErrorAction SilentlyContinue | Where-Object { $_.Path -like 'C:\dev\stealth*' } | Select-Object -First 1
 if (-not $hope) { Write-Output 'hope no esta corriendo'; exit 1 }
 
 # Restaurar/poner en primer plano (hope auto-oculta su overlay: si esta
@@ -35,7 +35,7 @@ $r = New-Object NCap.WCap+RECT
 [NCap.WCap]::GetWindowRect($hope.MainWindowHandle, [ref]$r) | Out-Null
 $w = $r.Right - $r.Left; $h2 = $r.Bottom - $r.Top
 Write-Output ("[2] Ventana hope: {0}x{1} en ({2},{3})" -f $w, $h2, $r.Left, $r.Top)
-if ($w -le 0 -or $h2 -le 0) { Write-Output 'ventana no visible (minimizada?)'; exit 1 }
+if ($w -le 0 -or $h2 -le 0) { Write-Output 'ventana no visible (oculta por /hidden o minimizada)'; exit 1 }
 
 # 3. Copia de PANTALLA (BitBlt - lo que ve el proctor)
 $bmpScreen = New-Object System.Drawing.Bitmap $w, $h2

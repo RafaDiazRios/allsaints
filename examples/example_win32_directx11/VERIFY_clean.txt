@@ -1,0 +1,12 @@
+clean=13:40:00
+instancias ANTES: 2
+
+    Id StartTime                  CPU
+    -- ---------                  ---
+127076 08/12/2026 11:38:02 316,453125
+233616 08/12/2026 13:38:48    3,96875
+
+
+
+instancias tras kill: 0
+--- .cmd /hidden (1a vez) ---
