@@ -1,0 +1,2 @@
+artefactos movidos a _diag\ y .gitignore actualizado
+--- git ---

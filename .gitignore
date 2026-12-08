@@ -108,3 +108,7 @@ build_fix.err
 build_gpt.err
 build_rand.err
 packages_old/
+
+# Diagnosticos locales (no subir)
+_diag/
+

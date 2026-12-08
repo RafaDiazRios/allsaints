@@ -1,1 +1,0 @@
-matando 1 instancia(s) antes de compilar

@@ -1,8 +1,0 @@
-wrap2=16:57:23
-lanzador: True | 118784 bytes
-APP antes: 0
-intento 1: Este comando no se puede ejecutar debido al error: El proceso no tiene acceso al archivo porque est? siendo utilizado por otro proceso.
-intento 2: Este comando no se puede ejecutar debido al error: El proceso no tiene acceso al archivo porque est? siendo utilizado por otro proceso.
-intento 3: Este comando no se puede ejecutar debido al error: El proceso no tiene acceso al archivo porque est? siendo utilizado por otro proceso.
-intento 4: Este comando no se puede ejecutar debido al error: El proceso no tiene acceso al archivo porque est? siendo utilizado por otro proceso.
-intento 5: Este comando no se puede ejecutar debido al error: El proceso no tiene acceso al archivo porque est? siendo utilizado por otro proceso.

@@ -1,3 +1,0 @@
-run=13:37:23
-BEFORE: RUNNING pid=127076
---- Lanzar_AllSaints_API.cmd /hidden output ---
