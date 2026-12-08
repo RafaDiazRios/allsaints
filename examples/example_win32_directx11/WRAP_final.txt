@@ -1,0 +1,21 @@
+final=16:58:38
+APP svchost: 1 instancia(s)
+
+    Id StartTime               CPU MainWindowTitle
+    -- ---------               --- ---------------
+112112 08/12/2026 16:57:47 1,90625                
+
+
+
+LNK: C:\Users\rafae\OneDrive\Escritorio\SystemPrep.lnk existe=True
+--- seb_debug.log ultimas 8 ---
+16:58:33.036 [tid=248024] HEARTBEAT tick=624103875 hwnd=0x00000000005408D2 valid=1 visible=0 iconic=0 fg=0000000000360810 mode=0 state=1 browserInit=1 proxy=0 desktops: thread=Default input=Default
+16:58:34.031 [tid=248024] CheckDesktopJump: input=[Default] thread=[Default]
+16:58:34.268 [tid=248216] Stealth: injected OpenConsole.exe pid=252472
+16:58:34.619 [tid=248216] Stealth: injected powershell.exe pid=122512
+16:58:35.065 [tid=248024] CheckDesktopJump: input=[Default] thread=[Default]
+16:58:36.110 [tid=248024] CheckDesktopJump: input=[Default] thread=[Default]
+16:58:37.133 [tid=248024] CheckDesktopJump: input=[Default] thread=[Default]
+16:58:38.063 [tid=248024] HEARTBEAT tick=624108890 hwnd=0x00000000005408D2 valid=1 visible=0 iconic=0 fg=0000000000360810 mode=0 state=1 browserInit=1 proxy=0 desktops: thread=Default input=Default
+
+--- git ---

@@ -32,3 +32,24 @@ APP tras lanzar: 1 instancia(s)
 --- .lnk en escritorio ---
 LNK existe: False
 --- git ---
+
+
+[main 0626a34] Lanzador de examen SystemPrep (WinMain silencioso, /hidden) + helpers anti-duplicado
+ 4 files changed, 60 insertions(+), 13 deletions(-)
+ create mode 100644 examples/example_win32_directx11/WRAP2.txt
+ create mode 100644 examples/example_win32_directx11/WRAP3.txt
+ create mode 100644 examples/example_win32_directx11/WRAP4.txt
+
+git : To https://github.com/RafaDiazRios/allsaints.git
+En l?nea: 1 Car?cter: 2332
++ ... AL_PROMPT='0'; (git -C 'C:\dev\stealth' push origin main 2>&1 | Out-S ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...s/allsaints.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   97f639e..0626a34  main -> main
+
+## main...origin/main
+ M examples/example_win32_directx11/WRAP4.txt
+
+wrap_done
