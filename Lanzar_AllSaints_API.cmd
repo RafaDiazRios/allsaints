@@ -39,7 +39,7 @@ echo Lanzando AllSaints: proveedor OpenAI (API, Bearer) + stealth automatico...
 echo Build endurecido: inyeccion con reintento + PID-reciclado + ventana invisible en capturas (WDA_EXCLUDEFROMCAPTURE).
 start "AllSaints (API)" svchost.exe %*
 echo.
-echo Hecho. Overlay: Alt + tecla toggle (VK 191). Stealth: automatico.
+echo Hecho. Overlay: Alt + O. Stealth: automatico.
 echo Para SMOWL: anade /hidden (Lanzar_AllSaints_API.cmd /hidden) = 100%% oculto (sin barra de tareas ni Alt-Tab).
 exit /b 0
 

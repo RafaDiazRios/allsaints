@@ -13,7 +13,7 @@
 
 3. Abre SMOWL CM cuando quieras. AllSaints se inyecta en SmowlCM automaticamente.
 
-4. Recuperar el overlay cuando lo necesites: Alt + tecla toggle (VK 191).
+4. Recuperar el overlay cuando lo necesites: Alt + O (la letra O).
    Con /hidden la ventana nace como tool-window: no sale en la barra de tareas
    ni en Alt-Tab, y sigue excluida de las capturas (WDA_EXCLUDEFROMCAPTURE).
 

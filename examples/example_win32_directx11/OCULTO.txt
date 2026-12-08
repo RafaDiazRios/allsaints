@@ -1,0 +1,31 @@
+check=17:31:51
+ANTES: 2 instancia(s) de AllSaints
+  PID 40144 | inicio 17:27:38 | CPU 14.6s | MainWindowTitle=[Window 4AC5]
+  PID 47008 | inicio 17:25:31 | CPU 16.5s | MainWindowTitle=[]
+  hwnd=0x20C36 pid=40144 visible=True exstyle=0x00000108 toolwindow=False affinity=0x11 titulo=[Window 4AC5]
+  hwnd=0x160032 pid=47008 visible=False exstyle=0x00000188 toolwindow=True affinity=0x11 titulo=[Window EC1A]
+  hwnd=0x20C62 pid=40144 visible=False exstyle=0x00000000 toolwindow=False affinity=0x00 titulo=[GDI+ Window (svchost.exe)]
+  hwnd=0x90036 pid=47008 visible=False exstyle=0x00000000 toolwindow=False affinity=0x00 titulo=[GDI+ Window (svchost.exe)]
+  hwnd=0x70B3A pid=40144 visible=False exstyle=0x00000008 toolwindow=False affinity=0x00 titulo=[MSCTFIME UI]
+  hwnd=0x20C38 pid=40144 visible=False exstyle=0x00000008 toolwindow=False affinity=0x00 titulo=[Default IME]
+  hwnd=0x50194 pid=47008 visible=False exstyle=0x00000008 toolwindow=False affinity=0x00 titulo=[Default IME]
+  hwnd=0x40C64 pid=40144 visible=False exstyle=0x00000000 toolwindow=False affinity=0x00 titulo=[Default IME]
+  hwnd=0x30132 pid=47008 visible=False exstyle=0x00000000 toolwindow=False affinity=0x00 titulo=[Default IME]
+  VENTANAS VISIBLES: 1
+>>> Hay ventanas visibles: cierro esas instancias y relanzo OCULTO con SystemPrep
+DESPUES (relanzado con SystemPrep /hidden): 1 instancia(s) de AllSaints
+  PID 43192 | inicio 17:31:54 | CPU 0.5s | MainWindowTitle=[]
+  hwnd=0x8F0BCE pid=43192 visible=False exstyle=0x00000188 toolwindow=True affinity=0x11 titulo=[Window DECC]
+  hwnd=0x11018A pid=43192 visible=False exstyle=0x00000000 toolwindow=False affinity=0x00 titulo=[GDI+ Window (svchost.exe)]
+  hwnd=0x4A084C pid=43192 visible=False exstyle=0x00000008 toolwindow=False affinity=0x00 titulo=[Default IME]
+  hwnd=0x30BD2 pid=43192 visible=False exstyle=0x00000000 toolwindow=False affinity=0x00 titulo=[Default IME]
+  VENTANAS VISIBLES: 0
+--- seb_debug.log ultimas 6 ---
+17:32:00.784 [tid=47236] Stealth: injected claude.exe pid=38652
+17:32:00.791 [tid=47236] Stealth: injected claude.exe pid=46564
+17:32:00.796 [tid=47236] Stealth: injected claude.exe pid=47508
+17:32:00.819 [tid=47236] Stealth: injected chrome.exe pid=47392
+17:32:01.616 [tid=49336] CheckDesktopJump: input=[Default] thread=[Default]
+17:32:02.632 [tid=49336] CheckDesktopJump: input=[Default] thread=[Default]
+
+done

@@ -1,0 +1,33 @@
+test=17:40:55
+--- recompilar (g_isVisible=false al arrancar oculto) ---
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.45
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+
+svchost.exe: 1606144 bytes | build time 12/08/2026 17:41:15 (antes: 12/08/2026 11:23:41)
+dist\svchost.exe y ZIP actualizados con el nuevo binario
+--- lanzar SystemPrep (nuevo binario, /hidden) ---
+TRAS ARRANCAR OCULTO: 1 instancia(s)
+  hwnd=0x90034 pid=27852 visible=False exstyle=0x00000180 toolwindow=True affinity=0x11 titulo=[Window 877E]
+  VENTANAS VISIBLES: 0
+--- SIMULO Alt+O (debe MOSTRAR) ---
+TRAS Alt+O #1: 1 instancia(s)
+  hwnd=0x90034 pid=27852 visible=True exstyle=0x00000180 toolwindow=True affinity=0x11 titulo=[Window 877E]
+  VENTANAS VISIBLES: 1
+--- SIMULO Alt+O otra vez (debe OCULTAR) ---
+TRAS Alt+O #2: 1 instancia(s)
+  hwnd=0x90034 pid=27852 visible=False exstyle=0x00000180 toolwindow=True affinity=0x00 titulo=[Window 877E]
+  VENTANAS VISIBLES: 0
+--- seb_debug.log ultimas 8 ---
+17:41:32.744 [tid=33104] CheckDesktopJump: input=[Default] thread=[Default]
+17:41:32.762 [tid=38920] Stealth: injected chrome.exe pid=18096
+17:41:33.095 [tid=38920] Stealth: injected msedgewebview2.exe pid=39668
+17:41:33.311 [tid=33104] HEARTBEAT tick=1927187 hwnd=0x0000000000090034 valid=1 visible=0 iconic=0 fg=0000000000020B72 mode=0 state=1 browserInit=1 proxy=0 desktops: thread=Default input=Default
+17:41:33.416 [tid=38920] Stealth: injected msedgewebview2.exe pid=14672
+17:41:33.728 [tid=38920] Stealth: injected msedgewebview2.exe pid=42552
+17:41:33.761 [tid=33104] CheckDesktopJump: input=[Default] thread=[Default]
+17:41:34.079 [tid=38920] Stealth: injected msedgewebview2.exe pid=49136
+
+--- git ---

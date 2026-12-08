@@ -6977,6 +6977,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         std::transform(clHidden.begin(), clHidden.end(), clHidden.begin(), ::tolower);
         if (clHidden.find("/hidden") != std::string::npos || clHidden.find("-hidden") != std::string::npos) {
             startHidden = true;
+            g_isVisible = false;   // la ventana nace OCULTA: el 1er Alt+VK191 la MUESTRA (no la oculta)
             DbgLog("WinMain: /hidden detected -> window will start hidden (SMOWL stealth)");
         }
     }
