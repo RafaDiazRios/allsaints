@@ -46,3 +46,19 @@ WebView2Loader.dll:159296
 13:43:13.017 [tid=159804] CheckDesktopJump: input=[Default] thread=[Default]
 
 --- git ---
+
+[main 9b9d230] stealth SMOWL: ejecutable renombrado a svchost.exe, modo /hidden, lanzadores y monitores actualizados
+ 20 files changed, 310 insertions(+), 50 deletions(-)
+ create mode 100644 All Saints Bitdefender exceptions.txt
+ delete mode 100644 dist/hope.exe
+ create mode 100644 dist/hotkeys.json
+ create mode 100644 dist/settings.json
+ create mode 100644 examples/example_win32_directx11/FINAL_install.txt
+ create mode 100644 examples/example_win32_directx11/VERIFY_clean.txt
+ create mode 100644 examples/example_win32_directx11/VERIFY_direct.txt
+ create mode 100644 examples/example_win32_directx11/VERIFY_helper.txt
+ create mode 100644 examples/example_win32_directx11/VERIFY_run.txt
+ create mode 100644 examples/example_win32_directx11/VERIFY_svchost.txt
+ create mode 100644 examples/example_win32_directx11/manifest_svchost.xml
+
+install_done
