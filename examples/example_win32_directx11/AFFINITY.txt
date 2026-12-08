@@ -1,0 +1,26 @@
+test=17:42:32
+--- recompilar (reaplicar afinidad en cada toggle) ---
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.45
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+
+svchost.exe: 1606144 | build 12/08/2026 17:42:55 (antes 12/08/2026 17:41:15)
+dist y ZIP actualizados
+--- lanzar oculto ---
+ARRANQUE (esperado: oculto + affinity 0x11) | instancias=1
+  visible=False exstyle=0x00000180 toolwindow=True affinity=0x11 titulo=[Window BAAB]
+--- Alt+O #1 ---
+TRAS Alt+O #1 | instancias=1
+  visible=True exstyle=0x00000188 toolwindow=True affinity=0x11 titulo=[Window BAAB]
+--- Alt+O #2 ---
+TRAS Alt+O #2 | instancias=1
+  visible=False exstyle=0x00000188 toolwindow=True affinity=0x11 titulo=[Window BAAB]
+--- Alt+O #3 ---
+TRAS Alt+O #3 | instancias=1
+  visible=True exstyle=0x00000188 toolwindow=True affinity=0x11 titulo=[Window BAAB]
+--- Alt+O #4 ---
+TRAS Alt+O #4 | instancias=1
+  visible=False exstyle=0x00000188 toolwindow=True affinity=0x11 titulo=[Window BAAB]
+--- git ---

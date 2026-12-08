@@ -5363,12 +5363,15 @@ LRESULT WINAPI WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         g_isVisible = !g_isVisible;
         if (g_isVisible) {
             ShowWindow(g_hwnd, SW_SHOWNOACTIVATE);
+            // SMOWL: Windows resetea la afinidad al ocultar; hay que reaplicarla en cada show.
+            if (!SetWindowDisplayAffinity(g_hwnd, 0x00000011 /*WDA_EXCLUDEFROMCAPTURE*/)) SetWindowDisplayAffinity(g_hwnd, WDA_MONITOR);
             SetWindowPos(g_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
             if (g_appMode == AppMode::Browser) ShowBrowserMode();
         }
         else {
             if (g_appMode == AppMode::Browser) HideBrowserMode();
             ShowWindow(g_hwnd, SW_HIDE);
+            if (!SetWindowDisplayAffinity(g_hwnd, 0x00000011 /*WDA_EXCLUDEFROMCAPTURE*/)) SetWindowDisplayAffinity(g_hwnd, WDA_MONITOR);
             g_currentFocus = FocusState::None;
         }
         return 0;
@@ -5393,10 +5396,12 @@ LRESULT WINAPI WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         g_isVisible = show;
         if (g_isVisible) {
             ShowWindow(g_hwnd, SW_SHOWNOACTIVATE);
+            if (!SetWindowDisplayAffinity(g_hwnd, 0x00000011 /*WDA_EXCLUDEFROMCAPTURE*/)) SetWindowDisplayAffinity(g_hwnd, WDA_MONITOR);
             SetWindowPos(g_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
         }
         else {
             ShowWindow(g_hwnd, SW_HIDE);
+            if (!SetWindowDisplayAffinity(g_hwnd, 0x00000011 /*WDA_EXCLUDEFROMCAPTURE*/)) SetWindowDisplayAffinity(g_hwnd, WDA_MONITOR);
             g_currentFocus = FocusState::None;
         }
         return 0;

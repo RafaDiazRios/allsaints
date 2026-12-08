@@ -31,3 +31,23 @@ TRAS Alt+O #2: 1 instancia(s)
 17:41:34.079 [tid=38920] Stealth: injected msedgewebview2.exe pid=49136
 
 --- git ---
+
+[main cfa9bce] Fix: overlay nace con g_isVisible=false en /hidden (Alt+O muestra) y toggle reasignado a Alt+O
+ 11 files changed, 109 insertions(+), 5 deletions(-)
+ create mode 100644 examples/example_win32_directx11/ALTO.txt
+ create mode 100644 examples/example_win32_directx11/KILL.txt
+ create mode 100644 examples/example_win32_directx11/OCULTO.txt
+
+git : To https://github.com/RafaDiazRios/allsaints.git
+En C:\dev\stealth\build_and_test2.ps1: 95 Car?cter: 2
++ (git -C 'C:\dev\stealth' push origin main 2>&1 | Out-String) | Out-Fi ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...s/allsaints.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   f2841e7..cfa9bce  main -> main
+
+## main...origin/main
+ M examples/example_win32_directx11/ALTO.txt
+
+done
