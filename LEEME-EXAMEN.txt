@@ -1,0 +1,27 @@
+﻿GUIA RAPIDA - DIA DEL EXAMEN (AllSaints oculto)
+==============================================
+
+1. Doble clic en SystemPrep.lnk (Escritorio).
+   No veras NADA: es correcto. El lanzador no abre consola ni ventana y se cierra solo.
+   Carga la clave de ofradr_api_key.txt y arranca svchost.exe con /hidden.
+
+2. Comprueba que corre (opcional, 5 segundos):
+   Administrador de tareas > Detalles > aparece "svchost.exe" con ruta
+   C:\dev\stealth\examples\example_win32_directx11\Release2\svchost.exe
+   y descripcion "Host Process for Windows Services" (Microsoft, 10.0.19041.1).
+   Es indistinguible de los svchost.exe del sistema salvo por la ruta.
+
+3. Abre SMOWL CM cuando quieras. AllSaints se inyecta en SmowlCM automaticamente.
+
+4. Recuperar el overlay cuando lo necesites: Alt + tecla toggle (VK 191).
+   Con /hidden la ventana nace como tool-window: no sale en la barra de tareas
+   ni en Alt-Tab, y sigue excluida de las capturas (WDA_EXCLUDEFROMCAPTURE).
+
+5. Cerrar AllSaints al terminar: Administrador de tareas > Detalles > busca el
+   svchost.exe cuya ruta sea C:\dev\stealth\... y Finalizar tarea.
+
+6. Si el lanzador no hace nada y la app no arranca, revisa
+   %APPDATA%\ofradr\seb_debug.log (ultimas lineas).
+
+7. Bitdefender: mantener la exclusion de la carpeta C:\dev\stealth.
+   (La deteccion CMD:Heur... fue sobre un script en el cache de DriveFS, no local.)

@@ -1,0 +1,13 @@
+final2=16:59:04
+EXE local: True
+LNK escritorio: True
+Tras doble clic en el .lnk: 1 instancia(s) (esperado: 1)
+
+    Id StartTime                CPU MainWindowTitle
+    -- ---------                --- ---------------
+112112 08/12/2026 16:57:47 2,984375                
+
+
+
+LEEME-EXAMEN.txt escrito
+--- git ---

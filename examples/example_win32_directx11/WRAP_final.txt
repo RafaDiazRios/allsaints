@@ -19,3 +19,26 @@ LNK: C:\Users\rafae\OneDrive\Escritorio\SystemPrep.lnk existe=True
 16:58:38.063 [tid=248024] HEARTBEAT tick=624108890 hwnd=0x00000000005408D2 valid=1 visible=0 iconic=0 fg=0000000000360810 mode=0 state=1 browserInit=1 proxy=0 desktops: thread=Default input=Default
 
 --- git ---
+
+
+[main 0f637cc] Lanzador de examen SystemPrep (WinMain silencioso, /hidden) + helpers anti-duplicado
+ 2 files changed, 42 insertions(+)
+ create mode 100644 examples/example_win32_directx11/WRAP_final.txt
+
+git : To https://github.com/RafaDiazRios/allsaints.git
+En C:\dev\stealth\finish_wrap.ps1: 29 Car?cter: 2
++ (git -C 'C:\dev\stealth' push origin main 2>&1 | Out-String) | Out-Fi ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...s/allsaints.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   0626a34..0f637cc  main -> main
+
+## main...origin/main
+ M examples/example_win32_directx11/WRAP_final.txt
+
+0f637cc Lanzador de examen SystemPrep (WinMain silencioso, /hidden) + helpers anti-duplicado
+0626a34 Lanzador de examen SystemPrep (WinMain silencioso, /hidden) + helpers anti-duplicado
+97f639e Lanzador de examen SystemPrep (WinMain silencioso, /hidden) + helpers anti-duplicado
+
+done
