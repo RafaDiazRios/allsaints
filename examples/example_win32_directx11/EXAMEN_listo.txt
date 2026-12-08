@@ -1,0 +1,38 @@
+test=17:25:26
+--- recompilar lanzador auto-reparable ---
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.45
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+Lanzador_Examen.cpp
+
+SystemPrep.exe: True | 119808 bytes
+instancias antes: 1
+svchost.exe presente tras simular cuarentena: False (esperado: False)
+--- SystemPrep debe RESTAURAR y LANZAR ---
+svchost.exe restaurado: True (esperado: True)
+  tamano: 1606144 (esperado: 1606144)
+instancias tras lanzar: 1 (esperado: 1)
+
+   Id StartTime                CPU MainWindowTitle
+   -- ---------                --- ---------------
+47008 08/12/2026 17:25:31 0,296875                
+
+
+
+--- re-lanzar: no debe duplicar ---
+instancias tras re-lanzar: 1 (esperado: 1)
+--- seb_debug.log ultimas 10 ---
+17:25:43.011 [tid=46548] Stealth: injected chrome.exe pid=41248
+17:25:43.011 [tid=46548] Stealth: injected chrome.exe pid=44688
+17:25:43.023 [tid=46548] Stealth: injected chrome.exe pid=3892
+17:25:43.025 [tid=46548] Stealth: injected chrome.exe pid=44480
+17:25:43.025 [tid=46548] Stealth: injected claude.exe pid=42092
+17:25:43.025 [tid=46548] Stealth: injected claude.exe pid=14168
+17:25:43.025 [tid=46548] Stealth: injected claude.exe pid=2724
+17:25:43.142 [tid=47012] CheckDesktopJump: input=[Default] thread=[Default]
+17:25:43.359 [tid=46548] Stealth: injected claude.exe pid=45688
+17:25:43.658 [tid=46548] Stealth: injected claude.exe pid=45732
+
+--- git ---

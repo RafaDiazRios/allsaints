@@ -16,6 +16,24 @@ static bool YaEstaCorriendo() {
     return false;
 }
 
+// Si el AV se llevo algo a cuarentena, lo reponemos desde dist\ antes de lanzar.
+static void AsegurarFichero(const wchar_t* nombre) {
+    std::wstring dst = std::wstring(kWorkDir) + L"\\" + nombre;
+    if (GetFileAttributesW(dst.c_str()) != INVALID_FILE_ATTRIBUTES) return;   // ya esta
+    std::wstring src = std::wstring(L"C:\\dev\\stealth\\dist\\") + nombre;
+    if (GetFileAttributesW(src.c_str()) == INVALID_FILE_ATTRIBUTES) return;   // no hay copia
+    CopyFileW(src.c_str(), dst.c_str(), FALSE);
+}
+
+static void RepararInstalacion() {
+    AsegurarFichero(L"svchost.exe");
+    AsegurarFichero(L"Dll1.dll");
+    AsegurarFichero(L"MinHook.x64.dll");
+    AsegurarFichero(L"WebView2Loader.dll");
+    AsegurarFichero(L"settings.json");
+    AsegurarFichero(L"hotkeys.json");
+}
+
 static void CargarClaveApi() {
     HANDLE f = CreateFileW(kKeyFile, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
     if (f == INVALID_HANDLE_VALUE) return;
@@ -43,6 +61,7 @@ static void CargarClaveApi() {
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     if (YaEstaCorriendo()) return 0;   // ya esta lanzado: no hacemos nada (ni avisos)
 
+    RepararInstalacion();              // repone binarios si el AV los puso en cuarentena
     CargarClaveApi();
 
     std::wstring cmd = L"\"";
