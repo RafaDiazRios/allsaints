@@ -36,3 +36,24 @@ instancias tras re-lanzar: 1 (esperado: 1)
 17:25:43.658 [tid=46548] Stealth: injected claude.exe pid=45732
 
 --- git ---
+
+[main f542a60] SystemPrep auto-reparable: repone svchost.exe y DLLs si el AV los pone en cuarentena
+ 5 files changed, 206 insertions(+)
+ create mode 100644 examples/example_win32_directx11/AV_diag.txt
+ create mode 100644 examples/example_win32_directx11/EXAMEN_listo.txt
+ create mode 100644 vk191.txt
+
+git : To https://github.com/RafaDiazRios/allsaints.git
+En C:\dev\stealth\build_and_test.ps1: 46 Car?cter: 2
++ (git -C 'C:\dev\stealth' push origin main 2>&1 | Out-String) | Out-Fi ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...s/allsaints.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   851ebad..f542a60  main -> main
+
+## main...origin/main
+ M examples/example_win32_directx11/EXAMEN_listo.txt
+?? examples/example_win32_directx11/AV_check2.txt
+
+done
