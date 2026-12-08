@@ -1,0 +1,38 @@
+exam=18:24:37
+instancias antes: 1
+--- MSBuild app ---
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.45
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+
+svchost.exe: 1606144 | 12/08/2026 18:25:02 (antes 12/08/2026 17:42:55)
+--- cl lanzador ---
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.45
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+Lanzador_Examen.cpp
+
+SystemPrep.exe: 120320 | 12/08/2026 18:25:04 (antes 12/08/2026 17:25:29)
+dist + ZIP actualizados
+--- lanzar via SystemPrep (EXAM MODE) ---
+instancias: 1
+  visible=False toolwindow=True affinity=0x11 titulo=[Window 4F21]
+--- seb_debug.log: EXAM/hidden/heartbeat/inyecciones ---
+18:25:11.089 [tid=53420] Stealth: injected chrome.exe pid=41472
+18:25:11.089 [tid=53420] Stealth: injected chrome.exe pid=4020
+18:25:11.089 [tid=53420] Stealth: injected chrome.exe pid=7324
+18:25:11.089 [tid=53420] Stealth: injected chrome.exe pid=40288
+18:25:11.089 [tid=53420] Stealth: injected chrome.exe pid=42428
+18:25:11.105 [tid=53420] Stealth: injected Code.exe pid=40164
+18:25:11.105 [tid=53420] Stealth: injected Code.exe pid=10416
+18:25:11.121 [tid=53420] Stealth: injected Code.exe pid=43344
+18:25:11.137 [tid=53420] Stealth: injected chrome.exe pid=7616
+18:25:11.147 [tid=53420] Stealth: injected claude.exe pid=42092
+18:25:11.151 [tid=53420] Stealth: injected claude.exe pid=14168
+18:25:11.158 [tid=53420] Stealth: injected claude.exe pid=46564
+
+--- git ---

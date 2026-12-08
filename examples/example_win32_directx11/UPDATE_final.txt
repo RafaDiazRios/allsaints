@@ -1,2 +1,59 @@
 artefactos movidos a _diag\ y .gitignore actualizado
 --- git ---
+git : warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+En C:\dev\stealth\final_update.ps1: 40 Car?cter: 2
++ (git -C 'C:\dev\stealth' add -A 2>&1 | Out-String) | Out-File -Encodi ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[main 57fbabb] Binario final con afinidad persistente + Alt+O; limpieza de artefactos de diagnostico
+ 21 files changed, 6 insertions(+), 568 deletions(-)
+ delete mode 100644 examples/example_win32_directx11/AFFINITY.txt
+ delete mode 100644 examples/example_win32_directx11/ALTO.txt
+ delete mode 100644 examples/example_win32_directx11/AV_check2.txt
+ delete mode 100644 examples/example_win32_directx11/AV_diag.txt
+ delete mode 100644 examples/example_win32_directx11/EXAMEN_listo.txt
+ delete mode 100644 examples/example_win32_directx11/KILL.txt
+ delete mode 100644 examples/example_win32_directx11/LISTO_FINAL.txt
+ delete mode 100644 examples/example_win32_directx11/OCULTO.txt
+ create mode 100644 examples/example_win32_directx11/UPDATE_final.txt
+ delete mode 100644 examples/example_win32_directx11/VERIFY_clean.txt
+ delete mode 100644 examples/example_win32_directx11/VERIFY_direct.txt
+ delete mode 100644 examples/example_win32_directx11/VERIFY_helper.txt
+ delete mode 100644 examples/example_win32_directx11/VERIFY_run.txt
+ delete mode 100644 examples/example_win32_directx11/VERIFY_svchost.txt
+ delete mode 100644 examples/example_win32_directx11/WRAP.txt
+ delete mode 100644 examples/example_win32_directx11/WRAP2.txt
+ delete mode 100644 examples/example_win32_directx11/WRAP3.txt
+ delete mode 100644 examples/example_win32_directx11/WRAP4.txt
+ delete mode 100644 examples/example_win32_directx11/WRAP_final.txt
+ delete mode 100644 examples/example_win32_directx11/WRAP_final2.txt
+
+git : To https://github.com/RafaDiazRios/allsaints.git
+En C:\dev\stealth\final_update.ps1: 43 Car?cter: 2
++ (git -C 'C:\dev\stealth' push origin main 2>&1 | Out-String) | Out-Fi ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...s/allsaints.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   9ac2906..57fbabb  main -> main
+
+## main...origin/main
+ M examples/example_win32_directx11/UPDATE_final.txt
+
+57fbabb Binario final con afinidad persistente + Alt+O; limpieza de artefactos de diagnostico
+9ac2906 Reaplicar WDA_EXCLUDEFROMCAPTURE en cada show/hide del overlay (no se pierde al alternar)
+cfa9bce Fix: overlay nace con g_isVisible=false en /hidden (Alt+O muestra) y toggle reasignado a Alt+O
+
+--- app corriendo ---
+instancias: 1
+
+   Id StartTime                CPU MainWindowTitle
+   -- ---------                --- ---------------
+50008 08/12/2026 17:42:56 7,390625 Window BAAB    
+
+
+
+done

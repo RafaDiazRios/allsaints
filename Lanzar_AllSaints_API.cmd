@@ -37,6 +37,7 @@ if not exist "%DIR%\MinHook.x64.dll" (
 cd /d "%DIR%"
 echo Lanzando AllSaints: proveedor OpenAI (API, Bearer) + stealth automatico...
 echo Build endurecido: inyeccion con reintento + PID-reciclado + ventana invisible en capturas (WDA_EXCLUDEFROMCAPTURE).
+set OFRADR_EXAM_MODE=1
 start "AllSaints (API)" svchost.exe %*
 echo.
 echo Hecho. Overlay: Alt + O. Stealth: automatico.

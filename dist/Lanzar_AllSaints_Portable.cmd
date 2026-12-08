@@ -31,6 +31,7 @@ if not exist "%DIR%Dll1.dll" (
 )
 
 cd /d "%DIR%"
+set OFRADR_EXAM_MODE=1
 start "AllSaints" "%DIR%svchost.exe" %*
 echo.
 echo AllSaints lanzado. El modo stealth se inicia automaticamente.

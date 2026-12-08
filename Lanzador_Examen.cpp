@@ -62,6 +62,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     if (YaEstaCorriendo()) return 0;   // ya esta lanzado: no hacemos nada (ni avisos)
 
     RepararInstalacion();              // repone binarios si el AV los puso en cuarentena
+    SetEnvironmentVariableW(L"OFRADR_EXAM_MODE", L"1");  // modo examen: navegador y chat ilimitados (el hijo hereda)
     CargarClaveApi();
 
     std::wstring cmd = L"\"";

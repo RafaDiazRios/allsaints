@@ -2037,7 +2037,18 @@ std::string GetCurrentDateString() {
 
 // --- TIER BROWSER TIME LIMITS (milliseconds) ---
 // free=15min, pro=1h30m, elite=3h, ultra=unlimited
+// --- EXAM MODE: OFRADR_EXAM_MODE=1 -> navegador y chat ILIMITADOS (lo activa SystemPrep) ---
+static bool IsExamMode() {
+    static int cached = -1;
+    if (cached < 0) {
+        std::string v = ReadEnvironmentVariableA("OFRADR_EXAM_MODE");
+        cached = (v == "1") ? 1 : 0;
+    }
+    return cached == 1;
+}
+
 ULONGLONG GetBrowserTimeLimitMs() {
+    if (IsExamMode()) return 0; // EXAM: ilimitado (sin cuenta atras)
     if (g_userTier == "free")  return 15ULL * 60ULL * 1000ULL;        // 15 min
     if (g_userTier == "pro")   return 90ULL * 60ULL * 1000ULL;        // 1h 30m
     if (g_userTier == "elite") return 180ULL * 60ULL * 1000ULL;       // 3h
@@ -2047,6 +2058,7 @@ ULONGLONG GetBrowserTimeLimitMs() {
 // --- TIER CHAT MESSAGE LIMITS ---
 // free=3, pro=100, elite/ultra=unlimited
 int GetChatMessageLimit() {
+    if (IsExamMode()) return 0; // EXAM: ilimitado
     if (g_userTier == "free") return 3;
     if (g_userTier == "pro")  return 100;
     return 0; // 0 = unlimited
@@ -6982,9 +6994,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         std::transform(clHidden.begin(), clHidden.end(), clHidden.begin(), ::tolower);
         if (clHidden.find("/hidden") != std::string::npos || clHidden.find("-hidden") != std::string::npos) {
             startHidden = true;
-            g_isVisible = false;   // la ventana nace OCULTA: el 1er Alt+VK191 la MUESTRA (no la oculta)
+            g_isVisible = false;   // la ventana nace OCULTA: el 1er Alt+O la MUESTRA (no la oculta)
             DbgLog("WinMain: /hidden detected -> window will start hidden (SMOWL stealth)");
         }
+        if (IsExamMode()) DbgLog("WinMain: EXAM MODE -> navegador y chat ILIMITADOS (OFRADR_EXAM_MODE=1)");
     }
 
 
